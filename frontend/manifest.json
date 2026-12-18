@@ -1,0 +1,8 @@
+{
+  "name": "Cross-Modal Smart Reading Tracker",
+  "short_name": "ReadAI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#b5532f"
+}

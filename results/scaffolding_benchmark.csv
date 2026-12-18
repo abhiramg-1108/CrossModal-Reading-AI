@@ -1,0 +1,118 @@
+article_batch,article_id,paragraph_id,struggle_type,struggle_words,fk_adv,fk_ele_human,fk_generic_llm,fk_adaptive_llm,ease_adv,ease_ele_human,ease_generic_llm,ease_adaptive_llm,generic_text,adaptive_text
+1,1,1,lexical,"Unveiling, electrically, dispenses",13.240714285714287,9.087384615384618,9.876875000000002,5.967500000000001,50.00428571428574,66.95761538461541,62.24729166666668,66.5275,"**Simple breakdown:**
+
+* **What it is:** Google built a new self-driving, electric car. 
+* **What's missing:** It has no steering wheel and no foot pedals—just a start/stop button and a smartphone app to tell it where to go. 
+* **Why it matters:** Even though it's small and slow (max speed 25 mph), it shocked the traditional car and taxi industries because it completely removes the human driver.","**Unveiling:** Showing something for the first time.
+**Electrically:** Running on battery power instead of gas.
+**Dispenses:** Leaves out or gets rid of.
+
+Google built a small electric car with no steering wheel."
+1,1,2,syntactic,"chairlift, navigation, two-year",8.771428571428576,5.943361344537816,10.378125,5.563010204081632,60.67357142857142,74.07941176470591,49.154375000000016,76.99716836734696,"This paragraph describes a self-driving car (created by Google) that has no steering wheel or pedals. It handles all the driving itself. The company is currently testing 100 of these test vehicles. Co-founder Sergey Brin believes these cars will help people who struggle with traditional transportation, and he describes riding in one as a relaxing, peaceful experience, similar to riding a ski lift alone.","This car drives itself by steering and stopping completely on its own. 
+The company is building one hundred test cars for a two-year trial. 
+Co-founder Sergey Brin says these cars help people who lack good travel options. 
+Riders just sit back with no steering wheel or pedals to touch."
+1,1,3,global,"impact-absorbing, windscreen, principal",12.192325581395355,5.349325396825396,8.063802469135805,2.342222222222226,58.70810077519381,84.76303571428572,66.1031111111111,94.30000000000001,"Here is a simpler way to understand the paragraph:
+
+* **Main Goal:** Google is testing self-driving cars to make them safer, especially for pedestrians. 
+* **Design:** The cars are made with soft front foam and a plastic windshield to protect people if an accident happens.
+* **Next Steps:** An unnamed company in Detroit built these test cars for Google. Google is currently testing them to figure out how to make driverless cars work better. They are not available for the public to buy yet.","* Google made these new cars to keep people safe.
+* Soft parts on the cars protect people walking outside.
+* Google is testing the cars now to learn more."
+1,1,4,global,"high-detail, high-definition, Members",11.955027472527473,9.61727272727273,8.780000000000001,5.16375,49.871222527472554,65.29590909090909,67.14282485875707,77.03958333333337,"Here is a simpler way to understand the paragraph:
+
+* **The Main Problem:** Self-driving cars can't process all their surroundings fast enough on their own. Because of this, detailed 3D maps of the roads must be made *before* the cars can drive on them. 
+* **The Scale Issue:** Google has mapped about 2,000 miles of California roads so far, but California has over 170,000 miles of public roads in total. That means they have a long way to go.
+* **The Future Plan:** Once Google perfects this technology, they plan to sell or share it with traditional car companies. 
+* **Experience:** The people building this project have been working on it for over 10 years, even before they started working at Google.","* Self-driving cars need very detailed maps before they can safely drive.
+* Google mapped a small part of California's many public roads.
+* Google plans to share this map tech with car makers later."
+1,1,5,lexical,"Conyon, human-driven, driverless",9.6585,10.441111111111113,6.942938596491231,6.525714285714287,59.21175000000002,52.265000000000015,70.66598684210527,60.74428571428575,"**Simple Summary:**
+
+People are worried that self-driving cars will take over taxi jobs. 
+
+* **The Problem:** Taxi drivers will lose their jobs and become unemployed.
+* **Why it matters:** It will severely hurt the job market (labor force). 
+* **The Scale:** London alone has 22,000 cabs, and the UK has about 100,000 taxi drivers whose jobs would be at risk.","Conyon is a taxi group leader. 
+Human-driven means cars steered by people. 
+Driverless means cars driven by computers. 
+
+Driverless cars might take jobs away from many taxi drivers."
+1,1,6,global,"strong, dispensed, driver-assisted",14.695000000000004,12.349870129870133,10.76736283185841,8.428888888888888,43.14000000000004,52.23528138528138,58.11900884955753,56.005000000000024,"**Breaking it down:**
+
+*   **The Taxi Driver's View:** Steve McNamara (head of London's taxi union) thinks driverless cars are 20 to 25 years away from London. He also jokes that by then, the city might finally have charging stations for them, since there aren't any right now.
+*   **Other Car Companies:** Brands like Volvo, Ford, and Mercedes are making cars that *help* humans drive, rather than driving completely by themselves.
+*   **Google's View:** Google's project director, Chris Urmson, explained that their new test cars have *no* steering wheel or brakes. Google believes humans can't be trusted to suddenly take over in an emergency, so it's safer to just give the car an emergency stop button instead.","* A taxi leader says London will not have driverless cars for many years.
+* Other car companies are making vehicles that still need a human driver.
+* Google removed the steering wheel because emergency takeovers are too unsafe."
+1,1,7,global,"Conyon, Urmson, transforming",7.497723880597018,7.857534883720934,10.31548148148148,4.582307692307694,71.14121268656717,69.36304651162791,59.57766666666669,77.64602564102567,"**Breaking it down:**
+
+* **Simple vehicles, big goal:** Google's self-driving cars are currently very basic. The goal is to test them, learn quickly, and create an easy, push-button ride to make travel safer for everyone. 
+* **Safety record:** Google's cars have driven 700,000 miles without the computer causing a single crash. 
+* **Why it matters:** Most car crashes (about 80%) are caused by human mistakes, and thousands of people die on the roads every year. 
+* **Human vs. Machine:** Even though the robot cars have a great safety record, they still have to beat real humans like Conyon, a 79-year-old taxi driver who has driven for 50 years without a single accident.","* Google is testing very simple self-driving cars.
+* These smart cars aim to make roads much safer.
+* One human taxi driver has no crashes in fifty years."
+1,2,1,syntactic,"Scans, Pelphrey, nasal",17.598846153846157,11.560000000000002,13.10197674418605,9.183895348837211,26.773653846153877,41.86833333333337,39.42180232558144,48.365610465116305,"Researchers in the US say that a nasal spray containing oxytocin—often called the ""love hormone""—could help children with autism in two main ways:
+
+1. **Better Brain Response:** A single dose helped children's brains react better to facial expressions, making social interactions feel more natural and rewarding.
+2. **Boosted Therapy:** Regular use of the spray could make existing behavioral therapies more successful. 
+
+Over time, scientists hope this treatment will help children with autism make better eye contact, hold conversations, and feel more interested in interacting with others.","A nasal spray with the hormone oxytocin may help children with autism. 
+Brain scans showed the chemical improves reactions to other people's faces. 
+This treatment could make social interactions feel much more natural. 
+Experts believe it will help behavioral therapies work even better."
+1,2,2,syntactic,"Pelphrey, Autism, therapies",12.7366,11.003015873015876,9.880000000000003,7.204545454545453,40.85396666666668,48.236428571428576,59.256384180790974,63.00181818181821,"**Breaking it down:**
+
+* **What it is:** Autism is a common condition that makes it hard for people to communicate and socialize. Right now, there is no cure or direct treatment for these social struggles. 
+* **The experiment:** Yale researchers looked at a brain chemical called oxytocin (which helps people bond and trust) to see if it could help. 
+* **The mixed results:** One recent study showed that giving oxytocin to young people for a few days didn't really help them. 
+* **A new hope:** However, a researcher named Pelphrey thinks oxytocin could still be useful. He believes it might help the brain learn social skills, especially if it is paired with therapies that encourage people with autism to practice being social.","Autism affects social skills in more than one in 100 people. 
+There is still no proven medical cure for these social problems. 
+Yale researchers are testing oxytocin, a brain chemical linked to trust. 
+Pelphrey says oxytocin works best when paired with social skill therapies."
+1,2,3,syntactic,"snort, inanimate, reward",14.242115942028992,9.643302469135804,12.522299270072995,7.879166666666666,42.1123043478261,61.99236111111111,45.952597323601026,55.93875,"This paragraph explains a scientific study about autism and a chemical called oxytocin. Here is a simpler breakdown:
+
+* **What they tested:** Scientists gave 17 young people (ages 8 to 16) with autism a nasal spray. Sometimes it was real oxytocin, and sometimes it was a fake spray (placebo) for comparison.
+* **What they did:** 45 minutes after the spray, the participants looked at pictures of cars and human eyes showing different emotions while having their brains scanned with an MRI. 
+* **What they found:** When the kids had oxytocin in their system, the ""reward center"" in their brains reacted more normally—it lit up more when they looked at human faces and less when they looked at cars. 
+* **The takeaway:** Researchers believe that oxytocin could eventually be used alongside behavioral therapy to help people with autism connect better with others.","Scientists studied 17 youths with autism using brain scans. 
+The teens inhaled oxytocin or a fake spray before looking at pictures. 
+Oxytocin helped their brain reward systems work more normally. 
+This hormone could help improve social treatments for autism."
+1,2,4,syntactic,"Pelphrey, nowhere, autism",12.428891108891111,8.047,12.589444444444442,5.7612179487179525,42.339160839160854,59.6335,44.877500000000026,71.12336538461538,"Here is a simpler way to understand the paragraph:
+
+* **The Good News:** A new study shows that the hormone oxytocin might help improve the social motivation of people with autism—something doctors currently have no treatment for. It also showed positive changes in the brain areas responsible for social understanding.
+* **The Warning:** Scientists are excited, but they strongly warn parents and patients **not** to buy oxytocin online and try using it at home. 
+* **Next Steps:** More research is needed before oxytocin can be safely approved and used as a real treatment.","A new study tests oxytocin for social issues in autism. 
+It shows changes in key parts of the brain. 
+Researcher Pelphrey warns people not to buy it online yet. 
+More research is needed before it becomes a safe treatment."
+1,2,5,syntactic,"nasal, surprising, unwanted",13.388695652173912,11.126596385542172,14.260087719298244,5.5954545454545475,40.03782608695653,52.248448795180735,43.58644736842106,74.53818181818184,"Here is a simpler way to understand this paragraph:
+
+* **It didn't work as expected:** Using an oxytocin nasal spray did not actually improve people's performance on the social test.
+* **We aren't sure who it helps:** It is still unclear if oxytocin only helps people with autism, or if it causes unwanted side effects.
+* **It wears off fast:** The effects of the spray only last about 45 minutes, making it hard to use as a real treatment.
+* **The bottom line:** While the idea is promising based on past animal and human studies, scientist Simon Baron-Cohen warns that doctors should wait and be very careful until larger studies prove the treatment is actually safe and effective.","A surprise study showed oxytocin spray did not change social task scores. 
+We still do not know if it has bad side effects. 
+The effects of this hormone only last for about forty-five minutes. 
+Doctors must be very careful until larger studies are done."
+1,2,6,lexical,"Frith, Demonstrating, Disappointingly",14.6065671641791,11.887931034482758,14.097721518987345,5.504473684210527,30.11890547263684,44.26683908045979,40.891476793248955,72.51881578947369,"Here is a simpler way to understand the paragraph:
+
+Uta Frith, an autism researcher, explains that a recent study shows an oxytocin nasal spray makes autistic people's brains view faces as more rewarding and interesting. However, this change only happens inside the brain—it doesn't actually change how people act on the outside. Frith points out that for this nasal spray to be truly useful as a treatment, it *must* successfully change people's actual behavior, not just their brain activity.","Frith is a brain expert at a big college.
+Demonstrating means proving something works well.
+Disappointingly means something is sad or bad news.
+
+Oxytocin makes the brain care more about faces, but people still act the same way."
+1,3,1,global,"unapologetic, Enric, alternatives",10.517376543209878,6.053488372093025,7.085961538461543,5.188387096774196,55.72569444444446,77.1913178294574,73.20278846153847,76.26924731182795,"**Simplified Version:**
+
+Enric Duran is often called a modern ""Robin Hood."" He took out nearly half a million euros in bank loans and never paid them back. Instead, he gave the money to groups working to replace capitalism. Even though he had to hide for 14 months and could still go to prison, Duran says he has no regrets and is proud of his actions.","* Enric Duran took huge bank loans and never paid them back.
+* He gave the stolen money to groups fighting against capitalism.
+* Duran is now in hiding, but he feels no guilt."
+1,3,2,global,"farmed, speaking, funding",11.693684210526317,7.452307692307691,9.874408163265308,4.18,45.06578947368425,64.78769230769234,59.17773469387757,79.93666666666668,"Between 2006 and 2008, a man named Duran borrowed a lot of money—68 loans from 39 different banks in Spain. Instead of keeping the money or buying things for himself, he gave it to social activists to help them fight against capitalism, buy TV cameras, and pay for speaking tours. 
+
+Duran did this because he noticed two things: 
+1. Activists were trying to change society, but they didn't have enough money or good ways to communicate their message.
+2. The banking system at the time was constantly growing by creating money out of nothing, which he disagreed with.","* Duran got 68 loans from 39 banks in Spain.
+* He gave the loan money to social activists.
+* They used the cash to fight against capitalism."
