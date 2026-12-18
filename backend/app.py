@@ -66,15 +66,14 @@ class InterventionRequest(BaseModel):
 # Route 0: Serve the Live Frontend Directly
 # ------------------------------------------------------------------
 @app.get("/")
-@app.get("/manifest.json")
-async def serve_manifest():
-    return FileResponse(os.path.join("frontend", "manifest.json"))
 async def serve_frontend():
     frontend_path = os.path.join("frontend", "index.html")
     if os.path.exists(frontend_path):
         return FileResponse(frontend_path)
     return {"status": "Backend running. Create frontend/index.html to launch the live UI."}
-
+@app.get("/manifest.json")
+async def serve_manifest():
+    return FileResponse(os.path.join("frontend", "manifest.json"))
 
 # ------------------------------------------------------------------
 # Route 1: Live Word-Level Telemetry -> Struggle Score + Taxonomy + Spans
