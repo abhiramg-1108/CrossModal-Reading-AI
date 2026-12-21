@@ -20,6 +20,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+STOPWORDS = {
+    "the", "and", "that", "have", "for", "not", "with", "you", "this", "but",
+    "his", "from", "they", "say", "her", "she", "will", "one", "all", "would",
+    "there", "their", "what", "out", "about", "who", "get", "which", "when",
+    "make", "can", "like", "time", "just", "him", "know", "take", "into",
+    "year", "your", "good", "some", "could", "them", "see", "other", "than",
+    "then", "now", "look", "only", "come", "its", "over", "think", "also",
+    "back", "after", "use", "two", "how", "our", "work", "first", "well",
+    "way", "even", "new", "want", "because", "any", "these", "give", "day",
+    "most", "are", "was", "were", "been", "being", "such", "each", "more",
+    "through", "during", "while", "without", "between", "under", "across"
+}
+
 # 1. Load Gemini Client
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
@@ -62,6 +75,11 @@ class InterventionRequest(BaseModel):
     arm: Optional[str] = None
 
 
+class WordDefineRequest(BaseModel):
+    word: str
+    paragraph_text: str
+
+
 # ------------------------------------------------------------------
 # Route 0: Serve the Live Frontend Directly
 # ------------------------------------------------------------------
@@ -71,9 +89,12 @@ async def serve_frontend():
     if os.path.exists(frontend_path):
         return FileResponse(frontend_path)
     return {"status": "Backend running. Create frontend/index.html to launch the live UI."}
+
+
 @app.get("/manifest.json")
 async def serve_manifest():
     return FileResponse(os.path.join("frontend", "manifest.json"))
+
 
 # ------------------------------------------------------------------
 # Route 1: Live Word-Level Telemetry -> Struggle Score + Taxonomy + Spans
@@ -106,6 +127,16 @@ async def analyze_telemetry(req: TelemetryRequest):
             "top_struggle_words": [],
             "metrics": {"fixated_words": int(fix_mask.sum())},
         }
+
+    # Only evaluate up to the furthest word read so far (don't count unread words as skipped)
+    last_read_idx = int(np.where(fix_mask)[0].max()) + 1
+    word_lens = word_lens[:last_read_idx]
+    gaze = gaze[:last_read_idx]
+    gopast = gopast[:last_read_idx]
+    total = total[:last_read_idx]
+    fp_fix = fp_fix[:last_read_idx]
+    fp_reg = fp_reg[:last_read_idx]
+    fix_mask = gaze > 0
 
     # Within-session z-scores (modality-invariant)
     def safe_z(arr, mask):
@@ -161,11 +192,11 @@ async def analyze_telemetry(req: TelemetryRequest):
     else:
         s_type, arm = "global", "B_summary"
 
-    # Localize Top-3 struggle words (content words >= 4 chars with highest total_dur)
+    # Localize Top-3 struggle words (non-stopword content words >= 4 chars)
     scored_words = []
-    for i, w in enumerate(req.words):
+    for i, w in enumerate(req.words[:last_read_idx]):
         clean = re.sub(r"^[^A-Za-z]+|[^A-Za-z]+$", "", w.word)
-        if len(clean) >= 4 and total[i] > 0:
+        if len(clean) >= 4 and clean.lower() not in STOPWORDS and total[i] > 0:
             scored_words.append((total[i], clean, w.word_idx))
 
     scored_words.sort(key=lambda x: x[0], reverse=True)
@@ -242,5 +273,23 @@ Strict Readability Rules:
                 "ease_after": ease_after,
             },
         }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ------------------------------------------------------------------
+# Route 3: Fast Inline Contextual Word Definition (Hover Popover)
+# ------------------------------------------------------------------
+@app.post("/define-word")
+async def define_word(req: WordDefineRequest):
+    prompt = f"""Define the word "{req.word}" in the context of this paragraph:
+"{req.paragraph_text}"
+
+Rules:
+- Maximum 14 words, plain everyday English (6th-grade level).
+- Output ONLY the short definition (no intro, no repeating the word)."""
+    try:
+        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        return {"word": req.word, "definition": resp.text.strip()}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

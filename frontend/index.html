@@ -335,6 +335,52 @@
     font-size: 14px;
     margin-bottom: 8px;
   }
+
+  /* Crisp Inline Popover (Floats above blurred text) */
+  #inline-popover {
+    position: fixed;
+    z-index: 100;
+    max-width: 270px;
+    background: #22211e;
+    color: #fcfbf8;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    border-top: 3px solid var(--accent);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -92%);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    display: none;
+  }
+
+  #inline-popover.show {
+    display: block;
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+
+  #inline-popover .pop-word {
+    font-weight: 700;
+    color: #f3a683;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+
+  #inline-popover::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: #22211e transparent transparent transparent;
+  }
 </style>
 </head>
 <body>
@@ -374,7 +420,7 @@
       <div id="reading-surface" class="blur-mode"></div>
 
       <div class="hint-bar">
-        <span>Tip: Hover word-by-word to unblur. Linger or backtrack on hard words to watch the LightGBM detector & heatmap react.</span>
+        <span>Tip: Hover word-by-word to unblur. Linger ~1s on any hard word for an instant inline definition.</span>
         <label style="cursor:pointer;">
           <input type="checkbox" id="auto-trigger-chk" checked /> Auto-trigger AI on struggle
         </label>
@@ -439,6 +485,12 @@
   </div>
 </div>
 
+<!-- FLOATING INLINE DEFINITION POPOVER -->
+<div id="inline-popover">
+  <div class="pop-word" id="pop-word"></div>
+  <div id="pop-def"></div>
+</div>
+
 <script>
 const PASSAGES = [
   "Retrieval-Augmented Generation (RAG) integrates non-parametric vector database retrieval into autoregressive Large Language Models. Source text chunks are transformed via high-dimensional embedding models into dense vector representations. Query matching calculates Cosine Similarity in latent mathematical vector space, extracting top-k relevant contextual tokens. These retrieved facts are injected into the transformer's multi-head self-attention window, overriding stochastic hallucination through probabilistic grounding.",
@@ -446,19 +498,83 @@ const PASSAGES = [
   "Quantum entanglement occurs when a pair or group of particles interact such that the quantum state of each constituent cannot be described independently of the others, even across spacelike separations. Measuring an observable such as spin polarization on one subsystem instantaneously constrains the conditional probability distribution of its entangled counterpart, violating Bell's inequality without transmitting superluminal classical information."
 ];
 
+const STOPWORDS = new Set([
+  "the","and","that","have","for","not","with","you","this","but","his","from",
+  "they","say","her","she","will","one","all","would","there","their","what",
+  "out","about","who","get","which","when","make","can","like","time","just",
+  "him","know","take","into","year","your","good","some","could","them","see",
+  "other","than","then","now","look","only","come","its","over","think","also",
+  "back","after","use","two","how","our","work","first","well","way","even",
+  "new","want","because","any","these","give","day","most","are","was","were",
+  "been","being","such","each","more","through","during","while","without",
+  "between","under","across"
+]);
+
+const DWELL_THRESHOLD_MS = 1100;
+
 let currentText = PASSAGES[0];
 let wordStats = [];
 let activeIdx = null;
+let lastFixatedIdx = null;
+let lastFixatedTop = null;
+let lastLineDropTs = 0;
 let enterTime = null;
 let maxIdxReached = -1;
-let goPastTimers = {}; // idx -> start timestamp while waiting to pass idx
+let goPastTimers = {};
 let blurEnabled = true;
 let aiTriggeredForSession = false;
 let latestAnalysis = null;
+let hoverTimer = null;
+const defCache = {};
 
 const surface = document.getElementById("reading-surface");
+const popover = document.getElementById("inline-popover");
+
+function hidePopover() {
+  clearTimeout(hoverTimer);
+  hoverTimer = null;
+  popover.classList.remove("show");
+}
+
+async function showInlineDefinition(idx, cleanWord) {
+  if (activeIdx !== idx) return;
+  const span = surface.querySelector(`.word-token[data-idx="${idx}"]`);
+  if (!span) return;
+
+  const rect = span.getBoundingClientRect();
+  const centerX = Math.max(145, Math.min(window.innerWidth - 145, rect.left + rect.width / 2));
+  popover.style.left = `${centerX}px`;
+  popover.style.top = `${rect.top - 10}px`;
+
+  const key = cleanWord.toLowerCase();
+  document.getElementById("pop-word").textContent = cleanWord;
+  document.getElementById("pop-def").textContent = defCache[key] || "Looking up...";
+  popover.classList.add("show");
+
+  if (defCache[key]) return;
+
+  try {
+    const res = await fetch("/define-word", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ word: cleanWord, paragraph_text: currentText })
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    defCache[key] = data.definition;
+    if (activeIdx === idx) {
+      document.getElementById("pop-def").textContent = data.definition;
+    }
+  } catch (e) {
+    if (activeIdx === idx) {
+      document.getElementById("pop-def").textContent = "Could not load definition.";
+    }
+  }
+}
 
 function initPassage(text) {
+  hidePopover();
+  for (const k in defCache) delete defCache[k];
   currentText = text.trim();
   const tokens = currentText.split(/\s+/);
   wordStats = tokens.map((w, i) => ({
@@ -474,6 +590,9 @@ function initPassage(text) {
   }));
 
   activeIdx = null;
+  lastFixatedIdx = null;
+  lastFixatedTop = null;
+  lastLineDropTs = 0;
   enterTime = null;
   maxIdxReached = -1;
   goPastTimers = {};
@@ -518,11 +637,6 @@ function updateSpotlightClasses(idx) {
 function onWordEnter(idx) {
   const now = performance.now();
 
-  // Regression detection: moved backward to an earlier word
-  if (activeIdx !== null && idx < activeIdx) {
-    wordStats[activeIdx].fp_reg = 1;
-  }
-
   // Close any open go-past timers for words strictly before idx
   Object.keys(goPastTimers).forEach((k) => {
     const prevIdx = parseInt(k, 10);
@@ -542,25 +656,54 @@ function onWordEnter(idx) {
   activeIdx = idx;
   enterTime = now;
   updateSpotlightClasses(idx);
+
+  // Schedule inline popover for non-stopword content words
+  hidePopover();
+  const cleanWord = wordStats[idx].word.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+  if (cleanWord.length >= 4 && !STOPWORDS.has(cleanWord.toLowerCase())) {
+    hoverTimer = setTimeout(() => showInlineDefinition(idx, cleanWord), DWELL_THRESHOLD_MS);
+  }
 }
 
 function onWordLeave(idx) {
+  hidePopover();
   if (activeIdx !== idx || enterTime === null) return;
   const now = performance.now();
   const dt = now - enterTime;
 
   if (dt >= 40) {
+    // Only close the previous word's first pass when fixating on a DIFFERENT word (prevents jitter rereads)
+    if (lastFixatedIdx !== null && lastFixatedIdx !== idx) {
+      wordStats[lastFixatedIdx].first_pass_complete = true;
+    }
+
     const st = wordStats[idx];
     st.total_dur += dt;
     st.fp_fix = 1;
     if (!st.first_pass_complete) {
       st.gaze_dur += dt;
-      st.first_pass_complete = true;
     }
-    // Keep go_past at least equal to total_dur while open
     if (goPastTimers[idx] !== undefined) {
       st.go_past = Math.max(st.go_past, now - goPastTimers[idx]);
     }
+
+    // Measure vertical line position for return-sweep filtering
+    const span = surface.querySelector(`.word-token[data-idx="${idx}"]`);
+    const currTop = span ? span.getBoundingClientRect().top : lastFixatedTop;
+
+    // Detect dropping down to a new visual line
+    if (lastFixatedTop !== null && currTop !== null && currTop > lastFixatedTop + 12) {
+      lastLineDropTs = now;
+    }
+
+    // Dwell-confirmed regression (>= 120ms) excluding return-sweep line-start adjustments
+    const isLineStartAdjustment = (now - lastLineDropTs < 600) && lastFixatedIdx !== null && (lastFixatedIdx - idx <= 2);
+    if (dt >= 120 && lastFixatedIdx !== null && idx < lastFixatedIdx && !isLineStartAdjustment) {
+      wordStats[lastFixatedIdx].fp_reg = 1;
+    }
+
+    lastFixatedIdx = idx;
+    if (currTop !== null) lastFixatedTop = currTop;
   }
 
   activeIdx = null;
@@ -570,11 +713,21 @@ function onWordLeave(idx) {
 
 // Live Telemetry Polling every 2 seconds
 setInterval(async () => {
-  // Flush active word duration in real time without ending visit
+  const now = performance.now();
+
+  // Live dwell-confirmed regression check so HUD updates even while still paused on the earlier word
+  if (activeIdx !== null && enterTime !== null) {
+    const activeDwell = now - enterTime;
+    const isLineStartAdj = (now - lastLineDropTs < 600) && lastFixatedIdx !== null && (lastFixatedIdx - activeIdx <= 2);
+    if (activeDwell >= 120 && lastFixatedIdx !== null && activeIdx < lastFixatedIdx && !isLineStartAdj) {
+      wordStats[lastFixatedIdx].fp_reg = 1;
+    }
+  }
+
   const payloadWords = wordStats.map((w) => {
     let extra = 0;
     if (activeIdx === w.word_idx && enterTime !== null) {
-      extra = performance.now() - enterTime;
+      extra = now - enterTime;
     }
     return {
       word: w.word,
@@ -747,6 +900,7 @@ surface.addEventListener("touchmove", (e) => {
 surface.addEventListener("touchend", () => {
   if (activeIdx !== null) onWordLeave(activeIdx);
 });
+
 // Boot
 initPassage(PASSAGES[0]);
 </script>
