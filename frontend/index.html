@@ -388,7 +388,7 @@
 <header>
   <div>
     <h1>Cross-Modal Smart Reading Tracker</h1>
-    <div class="subtitle">MoTR Word-Level Spotlight • LightGBM Struggle Detector • Gemini Cognitive-Adaptive Scaffolding</div>
+    <div class="subtitle">MoTR Word-Level Spotlight • LR + LightGBM Cognitive Load • Gemini Cognitive-Adaptive Scaffolding</div>
   </div>
   <div class="controls">
     <select id="passage-select">
@@ -422,7 +422,7 @@
       <div class="hint-bar">
         <span>Tip: Hover word-by-word to unblur. Linger ~1s on any hard word for an instant inline definition.</span>
         <label style="cursor:pointer;">
-          <input type="checkbox" id="auto-trigger-chk" checked /> Auto-trigger AI on struggle
+          <input type="checkbox" id="auto-trigger-chk" checked /> Auto-trigger AI on high load
         </label>
       </div>
     </div>
@@ -451,7 +451,7 @@
 
     <div class="gauge-wrap">
       <div class="gauge-label">
-        <span>LightGBM Struggle Probability</span>
+        <span>Live Cognitive Load (LR + LightGBM)</span>
         <span id="prob-text">0.00</span>
       </div>
       <div class="gauge-track">
@@ -754,9 +754,9 @@ setInterval(async () => {
     latestAnalysis = data;
     renderHUD(data);
 
-    // Auto-trigger AI scaffolding if struggle detected
+    // Auto-trigger AI scaffolding if high cognitive load detected
     const autoOn = document.getElementById("auto-trigger-chk").checked;
-    if (autoOn && !aiTriggeredForSession && fixCount >= 8 && data.struggle_prob >= 0.45) {
+    if (autoOn && !aiTriggeredForSession && fixCount >= 8 && data.struggle_prob >= 0.60) {
       aiTriggeredForSession = true;
       triggerAIIntervention();
     }
@@ -770,7 +770,7 @@ function renderHUD(data) {
   document.getElementById("prob-text").textContent = prob.toFixed(2);
   const bar = document.getElementById("prob-bar");
   bar.style.width = `${Math.min(100, Math.round(prob * 100))}%`;
-  bar.style.backgroundColor = prob >= 0.50 ? "var(--red)" : (prob >= 0.32 ? "var(--amber)" : "var(--green)");
+  bar.style.backgroundColor = prob >= 0.62 ? "var(--red)" : (prob >= 0.45 ? "var(--amber)" : "var(--green)");
 
   const taxPill = document.getElementById("taxonomy-pill");
   taxPill.textContent = (data.struggle_type || "calibrating").toUpperCase();

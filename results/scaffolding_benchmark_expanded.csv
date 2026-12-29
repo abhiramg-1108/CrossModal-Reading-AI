@@ -1,0 +1,319 @@
+article_batch,article_id,paragraph_id,struggle_type,struggle_words,fk_adv,fk_ele_human,fk_generic_llm,fk_adaptive_llm,ease_adv,ease_ele_human,ease_generic_llm,ease_adaptive_llm,wc_adv,wc_generic,wc_adaptive,sem_sim_ele,sem_sim_generic,sem_sim_adaptive,rougeL_generic,rougeL_adaptive,content_ret_generic,content_ret_adaptive,generic_text,adaptive_text,judge_gen_clarity,judge_gen_faith,judge_gen_help,judge_adp_clarity,judge_adp_faith,judge_adp_help
+1,1,1,global,"Unveiling, electrically, dispenses",13.240714285714288,9.087384615384618,12.084090909090907,4.795000000000002,50.00428571428574,66.95761538461541,57.40613636363639,79.68333333333337,112,55,35,0.8247399926185608,0.6533869504928589,0.4994770884513855,0.2130177514792899,0.2054794520547945,0.2444444444444444,0.1111111111111111,"Google has revealed a new self-driving, electric car that has no steering wheel or pedals—just two seats, a smartphone app to call and direct it, and a single stop button. Even though it is slow (top speed of 25 mph) and looks unimpressive, this vehicle caused a major shock in the car and taxi industries.","* Google showed off a new self-driving car with no steering wheel.
+* The electric car uses a phone app to pick up riders.
+* Passengers only need a single stop button to stay safe.",5.0,5.0,5.0,4.0,4.0,3.0
+1,1,2,syntactic,"chairlift, navigation, two-year",8.771428571428576,5.943361344537816,7.563081081081084,5.568913043478261,60.67357142857142,74.07941176470591,67.1994864864865,75.61902173913046,113,78,46,0.9046461582183838,0.759558916091919,0.7833012938499451,0.231578947368421,0.2857142857142857,0.282051282051282,0.1794871794871795,"This paragraph is about a self-driving car made by Google. 
+
+* **What it does:** The car drives completely on its own without a steering wheel or pedals. 
+* **Current status:** The company is testing about 100 prototype (test) cars over two years.
+* **The goal:** Co-founder Sergey Brin says the project aims to help people who currently struggle with transportation.
+* **What it feels like:** Riding in it is relaxing and feels like riding a ski lift alone.","The car does all the driving, steering, and stopping by itself. 
+The company is building about 100 test cars over two years. 
+Co-founder Sergey Brin says the car helps people who need better rides. 
+Riders just sit back with no steering wheel and feel totally relaxed.",5.0,5.0,5.0,4.0,4.0,3.0
+1,2,1,global,"Scans, Pelphrey, nasal",17.598846153846157,11.560000000000002,10.64544578313253,8.113750000000003,26.77365384615388,41.86833333333337,48.30648192771088,55.88958333333338,130,88,35,0.95976459980011,0.7904876470565796,0.8263112306594849,0.3518518518518519,0.1481481481481481,0.4,0.2,"**Simple breakdown:**
+
+* **What it is:** A nasal spray containing oxytocin (the ""love hormone"").
+* **Who it's for:** Children with autism.
+* **What it does:** Brain scans showed that a single dose helped these children better understand and respond to facial expressions. 
+* **Why it matters:** Scientists believe this spray could make social interactions feel more natural and reward-based, improving the success of current behavioral therapies. 
+* **Long-term results:** Over time, children might make more eye contact, have better conversations, and show more interest in socializing with others.","* A special nasal spray with oxytocin helps autistic children read faces.
+* Brain tests show this hormone makes social meetings feel more natural.
+* This spray could make normal behavioral therapy work much better.",4.0,5.0,5.0,5.0,5.0,4.0
+1,2,2,syntactic,"Pelphrey, Autism, therapies",12.7366,11.003015873015876,10.970000000000002,11.085357142857148,40.85396666666668,48.236428571428576,46.09833333333336,31.17089285714286,125,104,35,0.987322211265564,0.9257199764251708,0.8981950283050537,0.3693693693693693,0.2515723270440251,0.4468085106382978,0.2340425531914893,"**Simplified Version:**
+
+* **What it is:** Autism affects how more than 1 in 100 people develop, specifically making social interaction and communication difficult. There is currently no treatment for these social challenges.
+* **The research:** Yale researchers are testing a brain chemical called **oxytocin** (which helps with bonding and trust) as a possible treatment. 
+* **The challenge:** Results have been inconsistent. One recent study showed no major improvement for young people who took it for a few days. 
+* **The future:** A researcher named Pelphrey suggests oxytocin might work best if paired with social therapies, helping the brain learn from social interactions over time.","Autism is a common developmental disorder affecting social skills. 
+There is still no simple medical treatment for it. 
+Yale researchers are studying a brain chemical called oxytocin. 
+Oxytocin might work best alongside special social therapies.",5.0,5.0,5.0,4.0,4.0,3.0
+1,3,1,syntactic,"unapologetic, Enric, alternatives",10.517376543209878,6.053488372093025,12.048918918918922,4.920202702702706,55.72569444444446,77.1913178294574,52.61184684684687,76.26246621621624,81,74,37,0.95174241065979,0.8871668577194214,0.8116927146911621,0.2435897435897436,0.2372881355932203,0.4333333333333333,0.3333333333333333,"Enric Duran is a Spanish activist who secretly borrowed nearly half a million euros from banks and gave the money to anti-capitalist projects, with no plans to pay the loans back. Even though he could go to jail and spent over a year in hiding, he is proud of his actions. People compare him to Robin Hood because he stole (or rather, borrowed without paying) from financial institutions to support causes he believed in.","Enric Duran borrowed almost half a million euros from banks. 
+He never planned to pay the money back. 
+Instead, he gave the cash to groups fighting capitalism. 
+Duran is in hiding now, but he feels no shame.",4.0,4.0,4.0,5.0,5.0,5.0
+1,3,2,global,"farmed, speaking, funding",11.693684210526316,7.452307692307691,12.26666666666667,5.6765517241379335,45.06578947368425,64.78769230769234,44.52000000000001,71.58195402298851,76,84,32,0.9543319940567015,0.866701602935791,0.5439798831939697,0.326797385620915,0.2574257425742574,0.375,0.25,"Between 2006 and 2008, a man named Duran secretly borrowed millions of dollars from 39 different banks in Spain. Instead of keeping the money or buying luxury items, he gave it to activists to help them fight against capitalism and buy equipment for an independent TV network. 
+
+Duran believed that social activists needed money and media tools to succeed. He also wanted to expose how the banking system worked, pointing out that banks were constantly creating ""money out of nothing"" during an economic boom.","* Enric Duran got many loans from many banks in Spain.
+* He gave this money to activists to fight capitalism.
+* He thought the big banking system was unfair and fake.",5.0,5.0,5.0,4.0,4.0,3.0
+1,4,1,global,"airway-legal, radio-controlled, Misener",12.962857142857146,7.381049868766407,14.777631578947368,5.682857142857145,47.84047619047621,67.27757655293088,39.87592105263158,66.7871428571429,155,57,24,0.9033083915710448,0.8147908449172974,0.6516019701957703,0.1909090909090909,0.0659340659340659,0.1551724137931034,0.0689655172413793,"Amazon says drone delivery is coming soon, but experts are skeptical because safety is a major challenge. While new FAA rules for commercial drones are expected by June 2016, bigger delivery drones aren't legal yet, and the FAA requires strict safety measures—like preventing drones from using the same radio frequencies so they can't be jammed or hijacked.","* Amazon says delivery drones will fly soon.
+* Experts worry about keeping the skies safe.
+* New rules from the government are coming.",4.0,5.0,4.0,5.0,4.0,3.0
+1,4,2,lexical,"NearEarth, state-of-the-art, breadcrumbs",10.177125796178348,7.655314748201441,10.713333333333338,7.160294117647062,57.051930732484095,71.12455485611513,44.97000000000003,58.8663235294118,158,45,34,0.9161230325698853,0.6927499771118164,0.5170856714248657,0.0849056603773585,0.1372549019607843,0.1632653061224489,0.1428571428571428,"Flying delivery drones is much harder than just giving them basic directions. Because drones travel from warehouses to busy cities, they face unexpected problems like new buildings, construction equipment, and blocked GPS signals. While these challenges can be solved, they make drone delivery very difficult.","NearEarth is a company that flies delivery drones. State-of-the-art means very modern and new. Breadcrumbs mean leaving a simple trail to follow. 
+
+Drones can fly easily, but delivering to busy cities is very hard.",5.0,5.0,3.0,4.0,5.0,5.0
+1,5,1,lexical,"Illegal, squalor, reaching",12.289444444444444,12.533623188405802,16.0648275862069,4.920202702702706,49.700000000000045,46.168260869565216,31.5379310344828,76.26246621621624,72,29,37,0.9730154275894164,0.8668503165245056,0.5817620754241943,0.2135922330097087,0.2181818181818182,0.34375,0.3125,Author Philip Pullman strongly defends copyright laws and argues that illegally downloading music or books is just as wrong and criminal as picking someone's pocket and stealing their wallet.,"Illegal means against the law. 
+Squalor means a very dirty and bad state. 
+Reaching means putting your hand out to grab something. 
+
+Author Philip Pullman says downloading books for free is the same as stealing a wallet.",5.0,5.0,3.0,4.0,5.0,5.0
+1,5,2,lexical,"Pullman, unaltered, squalor",12.503116883116888,11.08417910447761,12.833737623762378,4.492500000000003,51.136580086580096,55.37263681592043,48.02407178217823,77.1025,154,101,32,0.9523671865463256,0.7823300361633301,0.3613706231117248,0.1839080459770115,0.0631578947368421,0.2063492063492063,0.0634920634920634,"Here is a simpler way to understand this:
+
+Author Philip Pullman is comparing digital piracy (downloading or sharing art, music, or books without paying) to physical theft, like picking someone's pocket. He argues that even though the technology behind the internet is impressive, stealing creative work is still wrong. 
+
+He points out that artists spend years working hard in poverty to create things people love, only to have their ability to make a living destroyed by online theft. His main point is simple: if you enjoy someone's work, you need to pay for it, no matter how advanced the technology gets.","Pullman is the writer who said these words.
+Unaltered means something never changes at all.
+Squalor means a very dirty and shameful state.
+
+Stealing art online is wrong and hurts hard workers.",5.0,5.0,4.0,3.0,4.0,3.0
+1,6,1,syntactic,"Mesolithic, wisdom, transformed",15.622558139534885,10.71704918032787,7.359285714285718,4.342500000000001,34.11507751937987,54.44256830601097,67.2357142857143,79.51375000000003,86,59,35,0.9143476486206056,0.8575131893157959,0.8365167379379272,0.2602739726027397,0.2131147540983606,0.282051282051282,0.1538461538461538,"**Simplified Version:**
+
+Scientists studied DNA from a 7,000-year-old tooth found in Spain. This hunter-gatherer man lived just before farming became popular, and his DNA showed a surprising mix of traits: 
+* He had blue eyes.
+* He had dark skin and dark hair.
+* He could not easily digest milk or starchy foods (unlike the farmers who came later).","Scientists studied DNA from an old Spanish tooth. 
+The man lived 7,000 years ago before farming started. 
+He had dark skin, dark hair, and blue eyes. 
+His body could not easily digest milk and starch.",5.0,5.0,5.0,5.0,5.0,4.0
+1,6,2,syntactic,"Lalueza-Fox, hunter-gatherer's, invention",13.072175438596492,11.379886792452831,14.412857142857144,8.917500000000004,41.95089473684212,51.233981132075485,33.28880952380953,45.377500000000026,114,70,32,0.9501066207885742,0.8686871528625488,0.8256072998046875,0.2645502645502645,0.1879194630872483,0.4285714285714285,0.2653061224489796,"Scientists used to think that farming brought humans and animals closer together, which forced human immune systems to evolve and fight off new animal diseases. However, DNA tests on an ancient hunter-gatherer showed he already had immune system mutations to fight off infections *before* farming even began. Some of these same mutations are still found in modern Europeans today, proving that early humans didn't need farming to develop strong immunity.","Farming brought humans and animals close together. 
+Scientists thought this built our modern immune systems. 
+Ancient hunter DNA shows we already had these mutations. 
+These helpful genes still live inside Europeans today.",3.0,4.0,3.0,5.0,4.0,4.0
+1,7,1,lexical,"Yarrell, octopuses, meter",10.602500000000004,8.187575757575758,9.677500000000006,4.861250000000002,52.44375000000002,62.48469696969701,54.17750000000001,74.45875000000001,152,82,32,0.950423002243042,0.8594159483909607,0.6599481105804443,0.2820512820512821,0.1297297297297297,0.3863636363636363,0.1136363636363636,"**Simplified Summary:**
+
+An octopus named Inky escaped from the National Aquarium in New Zealand. 
+
+* **How he did it:** Aquarium staff accidentally left his tank lid slightly open. In the middle of the night, Inky climbed out, slid across the floor, and squeezed down a 50-meter drainpipe that led straight to the ocean.
+* **Why he did it:** Aquarium experts say Inky wasn't sad or lonely (octopuses naturally live alone). Instead, he was just curious and wanted to explore the outside world!","Yarrell is the boss at the aquarium. 
+Octopuses are sea animals with soft bodies. 
+Meter is a measure of length. 
+
+Inky the octopus escaped his tank and swam back to the sea.",5.0,5.0,4.0,4.0,3.0,3.0
+1,7,2,lexical,"Yarrell, Hawke's, drainpipe",8.633939393939396,8.217500000000001,9.04215094339623,5.156089743589742,72.3459090909091,74.14416666666668,67.99435849056606,75.46182692307693,134,106,39,0.980640470981598,0.7997174263000488,0.650878369808197,0.301255230125523,0.160919540229885,0.3421052631578947,0.131578947368421,"Here is a simpler way to understand what happened:
+
+Scientists and aquarium staff have two main ideas for how Inky the octopus escaped:
+
+1. **The Floor Route:** Inky crawled a few yards across the floor, found a drainpipe, and traveled 50 meters through it straight into the ocean. 
+2. **The Tank Route:** Inky squeezed into an open pipe near the top of his tank, which connected to the same drain. 
+
+Either way, Inky made it to the sea! The aquarium staff were shocked and sad to find his tank empty the next morning, but they weren't too surprised—after all, Inky had always been full of surprises.","Yarrell is the name of the aquarium worker. Hawke’s Bay is the name of the sea area. A drainpipe is a long tube that carries away water. 
+
+Inky the octopus escaped his tank by sliding into a long drainpipe.",5.0,5.0,5.0,4.0,5.0,4.0
+1,8,1,lexical,"Sandercock, November, would-be",11.356500000000004,9.811666666666667,9.533333333333337,4.920202702702706,59.2385,60.34000000000003,53.43000000000004,76.26246621621624,128,60,37,0.9301706552505492,0.8452682495117188,0.5407254099845886,0.2916666666666667,0.1775147928994083,0.3953488372093023,0.2325581395348837,"Here is a simpler way to understand the paragraph:
+
+Want your child to be a great athlete? According to a scientific study by Dr. Gavin Sandercock, children born in **November and October** have a big physical advantage over their classmates. They are naturally fitter, stronger, and more powerful than kids born in other months—especially those born in April and June.","Sandercock is the leader of this sports science study.
+November is the eleventh month of the year.
+Would-be means someone hoping to be in the future.
+
+Children born in autumn are fitter and stronger than their classmates.",5.0,5.0,3.0,4.0,5.0,4.0
+1,8,2,syntactic,"November-born, Performances, handgrip",10.9768045112782,9.939090909090911,9.364380952380952,7.057105263157897,55.845607769423566,62.98863636363637,57.84728571428573,61.38723684210527,133,87,38,0.9694764018058776,0.9253926277160645,0.8427621126174927,0.349056603773585,0.2366863905325444,0.4181818181818181,0.2727272727272727,"Researchers tested 8,550 school children (ages 10-16 in Essex) between 2007 and 2010 to measure their stamina, strength, and power. 
+
+The results showed that a child's birth month affects their athletic fitness:
+* **Born in November:** Fittest overall (highest stamina and power, second in strength).
+* **Born in October:** Almost as fit (highest strength, third in power).
+* **Born in December:** Also scored very high. 
+
+In short, children born near the end of the year (October, November, and December) showed the best athletic ability in these tests.","Researchers tested 8,550 kids aged ten to sixteen in Essex. 
+They checked stamina, muscle strength, and lower-body power. 
+Children born in November had the best overall fitness levels. 
+Those born in October and December were also very fit.",4.0,5.0,5.0,5.0,5.0,4.0
+1,9,1,lexical,"sleep-deprived, sleep, stagger",13.640000000000004,9.609285714285717,9.825,4.036764705882355,36.45500000000001,57.33821428571432,53.120000000000005,81.26044117647061,88,48,34,0.9000701308250427,0.6913178563117981,0.5584160089492798,0.1884057971014492,0.0967741935483871,0.3023255813953488,0.1860465116279069,"Many teens and young adults don't get enough sleep. Dr. Paul Kelley from Oxford University suggests a simple fix: start school later. Because of natural body clocks, starting school later would improve students' health, thinking skills, and grades, while lowering the risks of illnesses like depression and diabetes.","Sleep-deprived means you do not get enough rest.
+Sleep is the natural rest your body needs.
+Stagger means to set different times for things.
+
+Schools should start later so tired students can learn better.",5.0,4.0,3.0,4.0,5.0,5.0
+1,9,2,global,"wake-up, conventional, year-olds",8.527702702702705,6.260416666666668,16.650000000000002,6.425000000000001,66.87371621621622,78.67625,45.74725988700568,72.74666666666668,111,121,43,0.941143274307251,0.9029218554496764,0.8500621914863586,0.2252252252252252,0.1486486486486486,0.3,0.2666666666666666,"Here is an easier way to understand this:
+
+As kids grow up, their bodies naturally want to wake up later:
+* **Age 10:** Naturally wakes up around 6:30 AM
+* **Age 16:** Naturally wakes up around 8:00 AM
+* **Age 18:** Naturally wakes up around 9:00 AM 
+
+Because of this, early school start times fit 10-year-olds, but they go against the natural sleep cycle of older teenagers (which is why teenagers seem ""lazy"" in the morning, even though it's just biology). 
+
+The author suggests older teens should start school at 11:00 AM or later. To put it in perspective: making a teenager wake up at 7:00 AM is just as exhausting as making a 50-year-old teacher wake up at 4:30 AM.","* Teenagers have a natural sleep cycle that shifts later as they grow older.
+* Traditional school start times do not match the biological clock of older teens.
+* Waking up a teen at 7 am feels like 4:30 am for an adult.",5.0,5.0,5.0,4.0,5.0,3.0
+1,10,1,lexical,"Efstratios, Agios, remote",14.172577319587628,7.884821917808221,10.379701492537311,5.92404761904762,51.04140893470793,64.5365479452055,60.42338308457714,71.29178571428572,99,67,45,0.9175094366073608,0.925649642944336,0.6800930500030518,0.3452380952380952,0.1134751773049645,0.3863636363636363,0.1590909090909091,"Agios Efstratios is a very isolated and peaceful Greek island. Because it is so cut off from the modern world, it has no mobile data, no ATMs, and no way to use credit cards. Before Greece's financial crisis, the locals didn't mind this; they used the post office for banking, and visitors came by word of mouth to enjoy the quiet island, empty beaches, and fresh seafood.","**Word Meanings**
+* **Efstratios:** The name of a quiet Greek island.
+* **Agios:** A word used in Greek names for saints.
+* **Remote:** Far away from big towns and people.
+
+**Main Point**
+Agios Efstratios is a quiet, isolated island with no modern banks or internet.",4.0,5.0,3.0,5.0,5.0,5.0
+1,10,2,global,"Kakali, nine-hour, Tourist",9.527949438202253,6.533791208791207,10.360322580645164,6.897241379310348,66.38158707865169,75.23204212454213,57.593817204301104,62.83022988505749,89,62,32,0.9690607786178588,0.8797563910484314,0.6867649555206299,0.2763157894736842,0.1680672268907563,0.3448275862068966,0.1724137931034483,"Because this island still uses paper money instead of digital payments, closing the banks across the country caused huge problems. People now have to travel nine hours round-trip just to get cash, and tourists cannot bring enough money to visit. The mayor, Maria Kakali, says tourism has dropped by 80% this year, and even locals who live in Athens are staying away.","* Bank closures hurt the island because people still use cash.
+* Residents must travel nine hours just to get money.
+* Visitor numbers dropped eighty percent, and even locals stay away.",4.0,5.0,3.0,5.0,5.0,4.0
+2,1,1,lexical,"Retailers, Marketforce, Boydell",15.315,12.827056603773585,10.711962264150948,8.553841463414635,37.80436440677968,40.8585094339623,56.022660377358505,51.992225609756105,118,109,41,0.9783611297607422,0.8345911502838135,0.6213374137878418,0.25,0.1518987341772151,0.35,0.325,"**Here is a simpler way to understand the paragraph:**
+
+* **What it is:** Every month in the UK, people do about 50,000 ""mystery shopping"" trips. This business is growing because more people are shopping online instead of in regular stores.
+* **What a mystery shopper does:** They pretend to be regular customers, but their real job is to check how good the store's customer service is. 
+* **Why stores use them:** Because online shopping is so easy, stores know they have to offer something special in person to get people to visit. Store owners hire mystery shoppers to make sure their staff is giving customers that great, in-person experience.","Retailers are the owners of stores that sell goods to people.
+Marketforce is a large company that hires mystery shoppers.
+Boydell is a company spokesman who talks about customer service.
+
+Online shopping is growing, so physical stores need better customer service.",5.0,5.0,4.0,3.0,4.0,3.0
+2,1,2,lexical,"assign, buttonhole, filing",12.278375000000004,8.814340425531917,11.715397196261684,5.387987804878048,52.629125000000016,65.35300000000001,58.713656542056086,74.68978658536587,129,112,41,0.9579098224639891,0.8212409019470215,0.3837340474128723,0.3157894736842105,0.1204819277108433,0.3695652173913043,0.1739130434782608,"Here is a simpler way to understand the paragraph:
+
+* **Variety:** Mystery shoppers go to a different set of stores every day and won't visit the exact same store again for at least three months.
+* **The Workday:** A typical day involves 5 to 10 store visits taking up to 8 hours, followed by 1 to 2 hours of writing detailed reports.
+* **Pay & Expenses:** They can make up to £155 a day, plus extra money to cover gas, hotels, and car wear-and-tear (since they can drive up to 20,000 miles a year).
+* **Video Shoppers:** Those who use hidden cameras to film their visits make even more—about £300 a day.","**Assign** means to give a specific job or place. 
+A **buttonhole** is a small slit in a shirt for a button. 
+**Filing** means writing and turning in a finished report. 
+
+Mystery shoppers visit many stores and write reports to earn money.",5.0,5.0,4.0,4.0,5.0,4.0
+2,2,1,lexical,"Myslajek, Droppings, slandered",7.153107798165138,5.367484276729563,10.168846153846156,5.552692307692308,68.04599197247708,77.55791404612161,56.88865384615386,66.82980769230772,111,78,26,0.955825924873352,0.9021157026290894,0.6417763233184814,0.3118279569892473,0.1629629629629629,0.3111111111111111,0.1333333333333333,"Scientist Robert Myslajek gets excited when he finds wolf droppings on a muddy path because actually seeing a wolf is rare. Finding their waste is a sign that wolves are doing well. In fact, the wolf population in Poland has doubled over the last 15 years to about 1,500. Because wolves, along with bears, lynx, and wolverines, are Europe's last large meat-eating predators, experts from other countries are visiting Poland to learn how the country successfully protected them.","Myslajek is the scientist's last name. 
+Droppings are animal poop. 
+Slandered means unfairly given a bad name. 
+
+Wolves in Poland are making a strong comeback today.",,,,,,
+2,2,2,lexical,"Beskidy, Myslajek, lone-wolf",8.192686274509807,6.504397163120569,10.487301587301593,7.713928571428575,63.57608823529412,76.33333333333334,57.27714285714288,55.34232142857144,153,129,35,0.9005005359649658,0.7767874002456665,0.6035314798355103,0.2135231316725978,0.1157894736842105,0.2549019607843137,0.1176470588235294,"**Here is a simpler way to understand the paragraph:**
+
+A Polish scientist who is famous on TV wants to change people's minds about wolves. He studies a wolf family (pack) in the Beskidy mountains with 8 or 9 members. 
+
+**Key facts about wolves:**
+* **Athletes:** They can travel up to 30km during a single hunt.
+* **Family-focused:** Only one pair in the pack has babies (once a year), but the whole family works together to raise the pups.
+* **Wild history:** Unlike dogs, which chose to live comfortably with humans 33,000 years ago, wolves chose to stay wild.
+
+**The scientist's point:** He doesn't understand why wolves have such a bad reputation in fairy tales (like *Little Red Riding Hood*) and everyday language, because they are actually devoted family animals.","**Beskidy** is the name of a mountain area.
+**Myslajek** is the scientist who studies the wolves.
+**Lone-wolf** means someone who acts totally by themselves.
+
+This scientist explains why wild wolves are actually wonderful family animals.",,,,,,
+2,3,1,syntactic,"progressive, Oberg, preventing",10.02476190476191,10.106153846153848,11.704761904761906,6.539207317073171,57.54000000000002,61.1971794871795,48.54857142857145,66.43612804878049,135,84,41,0.9495075941085817,0.889030933380127,0.8618764877319336,0.1581395348837209,0.1637426900584795,0.238095238095238,0.1904761904761904,"People often wonder if Swedish prisons are too comfortable because they are famous for being modern and humane. However, in late 2013, Sweden announced it was closing four prisons. This wasn't because crime went down, but because the number of prisoners suddenly dropped by 6% between 2011 and 2012, with more drops expected. The head of the prison system was surprised by the decrease, but he hopes it happened because their focus on rehabilitation—helping prisoners change so they don't commit crimes again—is actually working.","Sweden is famous for its very helpful prison system. 
+In 2013, prison boss Nils Oberg closed four Swedish prisons. 
+Fewer people were in prison even though crime did not drop. 
+Oberg hopes better rehabilitation and less crime are the reasons why.",,,,,,
+2,3,2,global,"Kumla, community-based, broadly",12.184011741682976,10.46616504854369,10.65388157894737,8.724242424242426,44.85815068493153,50.60112459546929,39.83029605263161,52.10636363636365,147,99,36,0.9522359371185304,0.8108720779418945,0.8610289096832275,0.2655601659751037,0.1428571428571428,0.375,0.15625,"Here is an easier way to understand the paragraph:
+
+* **Then vs. Now:** Kenneth Gustafsson has worked in Swedish prisons since 1978. Prisons used to focus heavily on treating inmates very humanely. 
+* **Security Upgrades:** After some major escapes in 2004, Swedish prisons tightened their security. However, they are still not considered ""soft.""
+* **Humane Punishments:** Even serious criminals rarely serve more than 10 years in prison. 
+* **Modern Alternatives:** Sweden was the first European country to use electronic tagging. Instead of short prison sentences, they prefer community service because it is more successful at stopping criminals from reoffending.","* Sweden's prisons have become safer since 2004 without losing their kind approach.
+* Serious criminals rarely spend more than ten years behind bars.
+* Sweden uses electronic tags and community service to stop repeat crimes.",,,,,,
+2,4,1,lexical,"spectacularly, chemist, Discovered",13.489512195121954,9.264423076923077,12.280000000000005,8.724469696969699,47.03313008130081,57.58432692307693,42.04960451977402,47.20670454545456,82,59,33,0.9060900211334229,0.8272334337234497,0.5451607704162598,0.2816901408450704,0.2260869565217391,0.4230769230769231,0.3076923076923077,"Making new elements takes a long time, but scientists recently discovered four new ones all at once (thanks to researchers in Japan, Russia, and the US). Because these elements are radioactive and disappear almost instantly, they aren't naturally found on Earth. Adding them finishes the seventh row of the periodic table, which means current science textbooks are now outdated.","A chemist is a scientist who studies chemicals. Discovered means found by researchers. Spectacularly means in a very big way. 
+
+Four new radioactive elements now fill the bottom row of the periodic table.",,,,,,
+2,4,2,global,"ununtrium, ununpentium, ununseptium",17.37831325301205,11.295000000000002,14.418763736263738,10.559310344827589,19.746104417670693,45.252500000000026,32.207486263736286,36.57505747126439,85,95,32,0.9001554846763611,0.8550677299499512,0.6697919368743896,0.3190184049079755,0.169811320754717,0.4736842105263157,0.1842105263157894,"**Simplified Breakdown:**
+
+* **Who verified them:** IUPAC (the global authority on chemistry) officially confirmed four new elements on December 30, 2015, after reviewing research from 2004 onward.
+* **What needs to happen next:** The scientists who discovered the elements must give them permanent names. 
+* **Current temporary names:** Right now, they have temporary Latin-based placeholder names (ununtrium, ununpentium, ununseptium, and ununoctium).
+* **What the numbers mean:** These temporary names are based on the elements' atomic numbers (113, 115, 117, and 118), which simply count how many protons are in the center (nucleus) of each atom.","* Scientists officially confirmed four new chemical elements in late 2015.
+* The discoverers must replace the temporary names with permanent ones.
+* These elements are currently known by their atomic numbers.",,,,,,
+2,5,1,lexical,"full-body, polygraphs, tell-tale",12.805763779527563,9.513183673469392,11.979608433734942,5.6200000000000045,48.49179527559056,61.76753061224491,46.13278614457832,70.80000000000003,129,83,36,0.8870643377304077,0.9020569920539856,0.6612166166305542,0.4,0.108433734939759,0.4038461538461538,0.1153846153846153,"For nearly a century, police and intelligence agencies have used polygraphs (lie detectors) to catch criminals and spies, a popular trope in movies. However, the polygraph may soon be replaced. Researchers in Britain and the Netherlands have developed a new, more accurate method with a 70% success rate that could be used globally within ten years. Instead of looking for traditional signs of lying like facial tics or excessive movement, this new technique tracks subtle, full-body motions to detect when someone feels guilty.","Polygraphs are lie detector machines used for many years. 
+Full-body means watching how a whole body moves. 
+Tell-tale means signs that show something is true. 
+
+New full-body motion tests will soon replace old polygraph lie detectors.",,,,,,
+2,5,2,lexical,"random, computer-generated, polygraph",10.928718152866242,9.34851851851852,11.424444444444449,7.190000000000001,51.66339570063696,60.09833333333333,45.215,61.32500000000002,159,111,40,0.9290337562561036,0.7849628329277039,0.7155246138572693,0.2022471910112359,0.100502512562814,0.2708333333333333,0.1458333333333333,"Here is a simpler way to understand the paragraph:
+
+* **The Problem:** The traditional lie detector (polygraph) is used in the U.S. for crimes and intelligence agencies, but Europe doesn't use it much. Scientists and legal experts doubt it actually works well. In fact, human interviewers only spot lies slightly better than mere guesswork. 
+* **The New Solution:** Scientists created a much more reliable method (achieving over 70% to 80% accuracy) based on a simple idea: guilty people fidget more. 
+* **How It Works:** They use the same full-body motion-capture suits worn by actors to create CGI characters in movies to accurately measure how much a person moves during an interview.","A polygraph is a machine that tests if you tell lies. 
+Computer-generated means made using special computer technology. 
+Random means happening by pure chance, like a coin flip. 
+
+A new full-body suit catches fidgety liars much better than old tests.",,,,,,
+2,6,1,global,"German-speaking, Mercer, Baghdad",15.912903225806453,8.984285714285715,9.31843137254902,5.142857142857146,36.18935483870968,60.67415254237292,58.532941176470615,78.9704761904762,124,105,38,0.9466158151626588,0.759192168712616,0.8056641817092896,0.2566371681415929,0.2236024844720497,0.3469387755102041,0.1428571428571428,"Here is a simpler way to understand the paragraph:
+
+A major global study ranks the best and worst cities to live in based on factors like safety, healthcare, education, and the environment:
+
+* **#1 Best City:** Vienna, Austria (German-speaking cities like Zurich and Munich also scored very high).
+* **Worst City:** Baghdad, Iraq.
+* **Major Cities:** Paris (37th) and London (39th) missed the top 35, mostly due to terrorism concerns. New York is also outside the top 35.
+
+**Why does this matter?** Big companies use this research to decide where to open offices and how much to pay their employees who live in these cities.","* Vienna is the best city to live in for quality of life.
+* Baghdad is the worst city on this new global living list.
+* Paris and London dropped in rank due to fear of terror attacks.",,,,,,
+2,6,2,lexical,"Viennese-born, sq-meter, Hartlauer",11.540827586206898,6.468730158730157,11.80277777777778,6.125526315789475,43.3119310344828,71.58500000000001,50.51750000000001,68.0661842105263,87,94,41,0.9125482439994812,0.7054204940795898,0.6244710087776184,0.2430939226519337,0.1705426356589147,0.375,0.1875,"Here is a simpler way to understand this paragraph:
+
+* **The Main Idea:** Vienna (the capital of Austria) is one of the most affordable major cities in the world to live in.
+* **Why it's affordable:** The city government has a long history of funding and building high-quality public housing. 
+* **Real Example:** A 32-year-old local resident named Helena pays only €800 a month for a large, nice apartment close to the city center. 
+* **The Comparison:** That same size apartment would cost more than three times as much in London or New York.","**Word Meanings:**
+- Viennese-born: Born in the city of Vienna.
+- sq-meter: A square space for measuring room size.
+- Hartlauer: The last name of the person speaking.
+
+**Main Point:**
+Vienna has cheap rent because the city government builds good housing.",,,,,,
+2,7,1,global,"Cockrell, confidant, Columbus",12.9710843373494,8.985034246575342,7.493571428571432,2.712352941176473,51.34369477911646,63.149606164383584,74.58476190476193,95.8022549019608,83,56,37,0.9637270569801332,0.8528529405593872,0.43260657787323,0.2553191489361702,0.1025641025641025,0.3142857142857143,0.0571428571428571,"Clay Cockrell used to work on Wall Street, but now he is a therapist. His office is near Central Park in New York City. Instead of sitting inside an office all day, he meets his clients—who are some of the wealthiest people in New York—while walking and talking with them through Central Park or Battery Park.","* Clay works as a helper for very rich people in New York.
+* He used to work on Wall Street before changing his job.
+* He talks with his clients while they walk in big parks.",,,,,,
+2,7,2,lexical,"Counselors, shifted, wealth",6.09084848484849,4.558457446808511,10.57226495726496,3.649907407407408,75.68209090909092,83.30875000000002,53.99634615384619,80.91708333333335,153,124,27,0.872748851776123,0.8011112213134766,0.3698011040687561,0.2213740458015267,0.0809248554913294,0.3333333333333333,0.0888888888888888,"Here is a breakdown to help you understand the paragraph:
+
+* **What the expert does:** He helps very wealthy people (the ""1% of the 1%"") with their emotional and mental health. 
+* **The main problem:** Regular therapists often dismiss rich people's problems, but this expert says their struggles are real.
+* **What rich people struggle with:**
+  * **Guilt:** Feeling bad about having so much money.
+  * **Secrecy:** Feeling the need to hide their wealth from others.
+  * **Isolation:** Feeling lonely because of their status.
+* **The bigger picture:** Being extremely rich creates a unique lifestyle that separates them from everyone else, and public anger about income inequality (from movements like Occupy Wall Street) has made rich people feel even more judged and stressed today.","Shifted means moved or changed.
+Wealth means having lots of money.
+Counselors mean people who give advice.
+
+Rich people feel lonely, guilty, and must hide their money.",,,,,,
+2,8,1,lexical,"Inzozi, Nziza, Toppings",8.963816091954026,8.406372093023254,12.809655172413796,3.650000000000002,61.78779310344828,65.4281627906977,54.87586206896553,86.70500000000001,88,58,30,0.9880070686340332,0.9550923109054564,0.8037142753601074,0.4489795918367347,0.1833333333333333,0.4883720930232558,0.1395348837209302,"People from Rwanda and Burundi travel to a small shop in Butare called Inzozi Nziza (Sweet Dreams) to try ice cream, which is something most of them have never tasted before. As the first ice cream shop in the country, it serves flavors like sweet cream, passion fruit, strawberry, and pineapple, along with various toppings, tea, and coffee.","Inzozi Nziza is the name of the ice cream shop. Toppings are extra food put on top of ice cream. 
+
+People travel far to buy Rwanda's very first ice cream.",,,,,,
+2,8,2,lexical,"Ingabire, milking, honey-flavored",6.433641304347827,5.920597826086958,7.592950495049507,4.248333333333335,74.54002717391307,78.21828804347828,76.60328712871289,77.9625,116,104,30,0.9613505601882936,0.8346589803695679,0.4867423176765442,0.2488888888888888,0.1428571428571428,0.3243243243243243,0.1351351351351351,"Here is a breakdown of what this paragraph means:
+
+* **What the shop is:** An ice cream and coffee shop in Rwanda named ""Inzozi Nziza"" (which means ""Sweet Dreams""). 
+* **The challenge:** Ice cream is new to most people in Rwanda, so the shop has to introduce locals to it and convince them they will like it.
+* **The impact:** The shop isn't just selling treats; it is changing lives. For example, a 27-year-old worker says that before working there, she had no job and stayed at home. Now, she earns her own money, helps support her family, and has hope for the future.","Ingabire is a person's name. 
+Milking means getting attention from people. 
+Honey-flavored means tasting like sweet honey. 
+
+An ice cream shop in Rwanda gives jobs and brings hope to locals.",,,,,,
+2,9,1,global,"wide-ranging, disagreement, patrimony",16.934,12.299174757281556,14.082253521126765,9.957500000000003,18.182000000000016,37.45937702265374,36.25276995305165,42.67083333333338,101,71,35,0.974723756313324,0.854293942451477,0.7478890419006348,0.3391812865497076,0.2255639097744361,0.2857142857142857,0.1904761904761904,"**Simple Summary:**
+
+Countries around the world are arguing over whether Bolivia's indigenous people should be allowed to chew coca leaves (the plant used to make cocaine). 
+
+Bolivia just won an exception from global drug laws so its native people can legally keep chewing the leaves. Bolivia argued that banning the practice would violate its 2009 constitution, which views the natural coca leaf as an important cultural tradition, not a dangerous drug.","* Countries are arguing about Bolivia's laws on chewing coca leaves.
+* Bolivia got a special rule to protect this ancient cultural habit.
+* Their new constitution says natural coca is not a dangerous drug.",,,,,,
+2,9,2,global,"Kushlick, reputedly, conventions",11.789909090909092,9.769333333333336,11.286428571428576,7.224117647058826,41.882363636363664,51.73800000000003,47.39190476190478,63.455196078431385,88,56,37,0.9667308330535888,0.9289886951446532,0.8376888036727905,0.3724137931034483,0.2601626016260162,0.4761904761904761,0.1666666666666666,"For hundreds of years, South American Indians have chewed coca leaves to get energy and treat illnesses. Supporters praised Bolivia for defending these indigenous traditions. Danny Kushlick from the Transform Drug Policy Foundation called the move ""inspirational"" because it shows countries can stand up to the UN and change their approach to the war on drugs.","* People in South America have chewed coca leaves for hundreds of years.
+* Bolivia got praise for protecting the rights of its native people.
+* Experts say this bold move challenges global rules on illegal drugs.",,,,,,
+2,10,1,lexical,"Crunchy, Pestival, creepy-crawlies",12.91349618320611,10.58095238095238,13.41475609756098,4.248397435897434,49.14429007633589,56.6057142857143,35.39823170731708,81.96951923076924,133,82,39,0.8526400327682495,0.8569666743278503,0.611398458480835,0.2242990654205607,0.1264367816091954,0.2156862745098039,0.1568627450980392,"Eating insects is becoming more popular in Western countries. Although people in many parts of the world already eat bugs, many others consider them disgusting. However, starting in the spring of 2013, efforts are being made to change this view by introducing insects into regular supermarkets and fancy restaurants. For example, a London festival called Pestival 2013 will feature a temporary restaurant run by the Nordic Food Lab, a famous Scandinavian group that previously successfully served ants at a top London hotel.","Crunchy means hard and makes a sharp sound when you bite it. 
+Pestival is a fun public event about bugs and insects. 
+Creepy-crawlies are small bugs with many legs. 
+
+Insects are becoming a normal food found on store shelves.",,,,,,
+2,10,2,global,"creepy-crawlies, tarantulas, deep-fried",14.337692307692311,10.447035398230089,16.433750000000007,7.91823529411765,38.57730769230773,53.70677728613569,34.23625000000004,58.4787254901961,130,64,37,0.9299351572990416,0.6686221957206726,0.6740789413452148,0.268041237113402,0.2085889570552147,0.2203389830508474,0.135593220338983,"Eating insects like spiders and grasshoppers might seem like a weird joke, but experts say it is actually a serious way to help the environment. The United Nations is already supporting bug-farming and eating in parts of Asia and Africa, where about two billion people regularly eat insects, and they are planning a big global conference to promote insects as a valuable food source.","- A new show will feature a writer eating fried bugs and spiders.
+- Eating bugs is actually a serious way to help our planet.
+- The United Nations says millions of people already eat insects daily.",,,,,,
+3,1,1,global,"Ouallywood, mega-plants, Ouarzazate",13.10315950920246,9.183380588876773,12.71815384615385,6.710967741935487,49.506232106339496,62.5545038167939,40.926846153846185,65.35311827956991,163,108,34,0.9634881019592285,0.7838159203529358,0.7965766787528992,0.275092936802974,0.13333333333333333,0.38461538461538464,0.1346153846153846,"Here is a simpler way to understand the paragraph:
+
+* **Location:** Ouarzazate is a Moroccan desert city already famous for making movies (like ""Ouallywood""). 
+* **The Big Project:** It is now home to a massive solar power project (made of four mega-plants).
+* **The Goal:** By combining solar, hydro (water), and wind power, Morocco wants to get nearly half its electricity from renewable energy by 2020—and hopefully export extra power to Europe. 
+* **The Tech:** Instead of normal rooftop solar panels, this plant uses special mirrors (concentrated solar power). While more expensive, these mirrors store heat so they can **keep producing electricity even after the sun goes down.**","- Ouarzazate is a Moroccan city famous for making movies.
+- The city is building a massive group of solar power plants.
+- This project will help Morocco make clean energy day and night.",,,,,,
+3,1,2,syntactic,"crescent-shaped, Ouarzazate, glitter",12.882666666666669,7.3652272727272745,9.408709677419356,5.616453488372091,47.22800000000001,66.74784090909091,64.41639784946238,73.94235465116282,75,62,43,0.9289476871490479,0.9048340320587158,0.7267696261405945,0.34328358208955223,0.2931034482758621,0.4,0.3142857142857143,"Workers are nearly finished building Noor 1, a massive solar farm in the desert. It has 500,000 curved mirrors arranged in 800 rows that slowly move to follow the sun. When all four parts of this project in Ouarzazate are done, the solar farm will be as large as Rabat (Morocco's capital) and will produce enough electricity to power one million homes.","Engineers are finishing the Noor 1 solar project in the desert.
+Huge curved mirrors move slowly to follow the sun all day.
+Four large power plants will soon cover a huge area.
+Together, they will make enough clean power for one million homes.",,,,,,
+3,2,1,global,"bengal, royal, Tigers",10.380000000000003,8.26062111801242,8.202179487179489,4.455862068965519,55.67163841807911,65.09913043478265,70.98865384615387,80.33367816091955,120,81,32,0.977066695690155,0.7096058130264282,0.7920846939086914,0.2688172043010753,0.14084507042253522,0.30952380952380953,0.14285714285714285,"Here is a simpler way to understand the paragraph:
+
+* **The Good News:** Nepal now has 198 wild tigers, which is a 63.6% increase over the last five years. 
+* **Why it Matters:** Tiger numbers have been dropping across South Asia for 100 years, so this big jump gives experts hope that tigers can be saved.
+* **How They Counted:** A team of over 250 experts used more than 500 cameras in protected areas to take pictures and count the tigers.","* Nepal's tiger population has grown a lot since the 1970s.
+* A new government survey found 198 wild big cats now.
+* Experts used cameras and spent months doing this work.",,,,,,
+3,2,2,global,"significant, Increasing, complicity",11.295000000000002,7.794363636363638,12.805166666666668,5.901250000000001,45.252500000000026,62.69154545454549,36.65175000000002,71.75208333333336,70,79,35,0.9196028709411621,0.7650549411773682,0.7052085995674133,0.3648648648648648,0.21568627450980393,0.3611111111111111,0.1111111111111111,"Here is an easier way to understand the paragraph:
+
+* **More money in Asia** means higher demand and higher prices for tiger skins and body parts used in traditional medicine.
+* **International criminals** hire poor villagers in Nepal to poach (illegally kill) the tigers.
+* **Smugglers** move the skins and bones across an easy-to-cross border into India, where the big bosses operate.
+* **Corruption** is a major issue because high-ranking government officials are secretly working with these criminal gangs.","* Rich people in Asia now pay a lot for tiger parts.
+* Poor locals kill tigers and hand them over to criminal gangs.
+* Corrupt officials help smugglers move the tiger parts across borders.",,,,,,
+3,3,1,lexical,"astrotourism, Northumberland's, woodburner",10.997239932885908,10.029849290780145,12.371388888888887,5.558040540540542,49.391027684563795,54.545625,49.11250000000004,71.68949324324328,149,148,37,0.8948056697845459,0.791496992111206,0.5546064972877502,0.42000000000000004,0.10582010582010583,0.5671641791044776,0.11940298507462686,"Here is a simpler way to understand the paragraph:
+
+* **Where they are:** A group of people are waiting outside a futuristic wooden building called the Kielder Observatory, located on Black Fell in Northumberland next to a large reservoir called Kielder Water. 
+* **The situation:** This observatory is the center of Britain's growing ""astrotourism"" (space-tourism) industry. Many people wanted to come, but spots are very limited, so only a lucky few got in.
+* **Inside:** Inside, near a cozy wood stove and dim lights, the founder and lead astronomer—Gary Fildes, a former bricklayer with wild hair—gives his team a pep talk. 
+* **The plan:** The team talks about looking for the northern lights, but Gary doubts they will see them. Instead, they plan to use their powerful telescopes to look at Jupiter, Venus, the stars Capella and Betelgeuse, and even the International Space Station as it passes by.","Astrotourism means traveling to look at the night sky. 
+Northumberland is a region where this place is located. 
+A woodburner is a small stove that burns wood. 
+
+Gary Fildes runs a popular stargazing center in northern England.",,,,,,

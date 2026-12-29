@@ -1,0 +1,9 @@
+Reading Behavior,N_Words,Eye_Mean,Eye_SD,Mouse_Mean,Mouse_SD,Spearman_rho,Spearman_p,Pearson_r,Top20_Overlap_Pct,Holm_Adj_p,Significant
+First Fixation Duration (ms),2635,139.95,52.054,242.654,139.46,0.7839,0.0,0.7532,61.9,0.0,True
+Gaze Duration / First-Pass RT (ms),2635,166.148,80.334,221.236,135.355,0.8021,0.0,0.7852,63.9,0.0,True
+Go-Past Time (ms),2635,231.35,131.481,285.81,265.194,0.7306,0.0,0.6629,54.9,0.0,True
+Total Reading Duration (ms),2635,198.439,107.322,283.994,182.904,0.7907,0.0,0.7756,63.8,0.0,True
+"Rereading Duration (TRT - GD, ms)",2635,32.29,36.108,62.758,70.39,0.4739,1.2585679388793022e-147,0.455,45.0,3.775703816637907e-147,True
+Rereading Ratio,2635,0.06,0.055,0.101,0.085,0.35,8.110024802084252e-77,0.3026,34.3,1.6220049604168503e-76,True
+Word Skip Rate,2635,0.442,0.228,0.454,0.251,0.7643,0.0,0.7597,58.1,0.0,True
+Regression-Out Rate,2635,0.107,0.099,0.038,0.062,0.2311,2.7541331409719343e-33,0.3161,35.0,2.7541331409719343e-33,True

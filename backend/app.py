@@ -33,22 +33,32 @@ STOPWORDS = {
     "through", "during", "while", "without", "between", "under", "across"
 }
 
+# Empirical Provo MoTR word-level reference priors (Table 1) for single-paragraph Z-scoring
+MOTR_PRIORS = {
+    "gaze_lin": (221.24, 135.35),
+    "gopast_lin": (285.81, 265.19),
+    "total_lin": (283.99, 182.90),
+    "gaze_log": (5.245, 0.564),
+    "gopast_log": (5.348, 0.788),
+    "total_log": (5.479, 0.589),
+    "gaze_char_log": (3.670, 0.600),
+    "total_char_log": (3.900, 0.620),
+}
+
 # 1. Load Gemini Client
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# 2. Load Trained LightGBM Model (saved by 03_train_transfer.py)
+# 2. Load Trained Cognitive Load Blend (saved by 03_train_transfer.py)
 MODEL_PATH = os.path.join("models", "struggle_lgbm.pkl")
-STRUGGLE_MODEL = None
-MODEL_FEATURES = []
+MODEL_BUNDLE = None
 
 if os.path.exists(MODEL_PATH):
     with open(MODEL_PATH, "rb") as f:
-        bundle = pickle.load(f)
-        STRUGGLE_MODEL = bundle["model"]
-        MODEL_FEATURES = bundle["features"]
-    print(f"✅ Loaded trained model from {MODEL_PATH}")
+        MODEL_BUNDLE = pickle.load(f)
+    m_type = MODEL_BUNDLE.get("model_type", "legacy_lgbm")
+    print(f"Loaded {m_type} ({len(MODEL_BUNDLE.get('features', []))} features) from {MODEL_PATH}")
 else:
-    print(f"⚠️ {MODEL_PATH} not found — using live z-score fallback.")
+    print(f"WARNING: {MODEL_PATH} not found — using live fallback.")
 
 
 # ------------------------------------------------------------------
@@ -81,6 +91,27 @@ class WordDefineRequest(BaseModel):
 
 
 # ------------------------------------------------------------------
+# Helper Functions
+# ------------------------------------------------------------------
+def ref_z(arr: np.ndarray, mask: np.ndarray, mu: float, sd: float, use_log: bool = False) -> np.ndarray:
+    """Reference Z-score against empirical MoTR population priors (preserves fast vs slow reading)."""
+    z = np.zeros_like(arr, dtype=float)
+    vals = np.log1p(np.clip(arr[mask], 0.0, None)) if use_log else arr[mask]
+    z[mask] = (vals - mu) / max(sd, 1e-6)
+    return z
+
+
+def safe_skew(vals: np.ndarray) -> float:
+    """Dependency-free sample skewness."""
+    if len(vals) < 3:
+        return 0.0
+    sd = float(vals.std())
+    if sd <= 1e-6:
+        return 0.0
+    return float(np.mean(((vals - vals.mean()) / sd) ** 3))
+
+
+# ------------------------------------------------------------------
 # Route 0: Serve the Live Frontend Directly
 # ------------------------------------------------------------------
 @app.get("/")
@@ -97,7 +128,7 @@ async def serve_manifest():
 
 
 # ------------------------------------------------------------------
-# Route 1: Live Word-Level Telemetry -> Struggle Score + Taxonomy + Spans
+# Route 1: Live Word-Level Telemetry -> Cognitive Load + Taxonomy + Spans
 # ------------------------------------------------------------------
 @app.post("/analyze-telemetry")
 async def analyze_telemetry(req: TelemetryRequest):
@@ -110,11 +141,10 @@ async def analyze_telemetry(req: TelemetryRequest):
             "metrics": {},
         }
 
-    # Extract arrays
     word_lens = np.array([max(1, len(re.sub(r"[^A-Za-z]", "", w.word))) for w in req.words], dtype=float)
-    gaze = np.array([w.gaze_dur for w in req.words], dtype=float)
-    gopast = np.array([w.go_past for w in req.words], dtype=float)
-    total = np.array([w.total_dur for w in req.words], dtype=float)
+    gaze = np.clip(np.array([w.gaze_dur for w in req.words], dtype=float), 0.0, None)
+    gopast = np.clip(np.array([w.go_past for w in req.words], dtype=float), 0.0, None)
+    total = np.clip(np.array([w.total_dur for w in req.words], dtype=float), 0.0, None)
     fp_fix = np.array([w.fp_fix for w in req.words], dtype=float)
     fp_reg = np.array([w.fp_reg for w in req.words], dtype=float)
 
@@ -128,7 +158,7 @@ async def analyze_telemetry(req: TelemetryRequest):
             "metrics": {"fixated_words": int(fix_mask.sum())},
         }
 
-    # Only evaluate up to the furthest word read so far (don't count unread words as skipped)
+    # Evaluate only up to the furthest word read so far
     last_read_idx = int(np.where(fix_mask)[0].max()) + 1
     word_lens = word_lens[:last_read_idx]
     gaze = gaze[:last_read_idx]
@@ -138,31 +168,37 @@ async def analyze_telemetry(req: TelemetryRequest):
     fp_reg = fp_reg[:last_read_idx]
     fix_mask = gaze > 0
 
-    # Within-session z-scores (modality-invariant)
-    def safe_z(arr, mask):
-        vals = arr[mask]
-        mu, sd = vals.mean(), vals.std()
-        sd = sd if sd > 1e-6 else 1.0
-        z = np.zeros_like(arr)
-        z[mask] = (arr[mask] - mu) / sd
-        return z
+    gaze_per_char = gaze / word_lens
+    total_per_char = total / word_lens
 
-    gaze_z = safe_z(gaze, fix_mask)
-    gopast_z = safe_z(gopast, fix_mask)
-    total_z = safe_z(total, fix_mask)
+    # MoTR-calibrated Z-scores (raw + log1p)
+    gaze_z = ref_z(gaze, fix_mask, *MOTR_PRIORS["gaze_lin"], use_log=False)
+    gopast_z = ref_z(gopast, fix_mask, *MOTR_PRIORS["gopast_lin"], use_log=False)
+    total_z = ref_z(total, fix_mask, *MOTR_PRIORS["total_lin"], use_log=False)
 
+    gaze_logz = ref_z(gaze, fix_mask, *MOTR_PRIORS["gaze_log"], use_log=True)
+    gopast_logz = ref_z(gopast, fix_mask, *MOTR_PRIORS["gopast_log"], use_log=True)
+    total_logz = ref_z(total, fix_mask, *MOTR_PRIORS["total_log"], use_log=True)
+    gaze_char_logz = ref_z(gaze_per_char, fix_mask, *MOTR_PRIORS["gaze_char_log"], use_log=True)
+    total_char_logz = ref_z(total_per_char, fix_mask, *MOTR_PRIORS["total_char_log"], use_log=True)
+
+    # Scale-invariant psycholinguistic ratios
     reread_dur = np.clip(total - gaze, 0.0, None)
+    gopast_excess = np.clip(gopast - gaze, 0.0, None)
     reread_ratio = np.where(total > 0, reread_dur / total, 0.0)
-    gopast_ratio = np.where(gaze > 0, np.clip(gopast - gaze, 0.0, None) / gaze, 0.0)
+    gopast_ratio = np.where(gaze > 0, gopast_excess / gaze, 0.0)
 
+    t_logz_fix = total_logz[fix_mask]
     feat_dict = {
         "mean_word_len": float(word_lens.mean()),
         "skip_rate": float(1.0 - fp_fix.mean()),
         "reg_rate": float(fp_reg.mean()),
         "reread_word_rate": float((reread_dur > 0).mean()),
         "mean_reread_ratio": float(reread_ratio.mean()),
+        "second_pass_share": float(reread_dur.sum() / (total.sum() + 1e-6)),
         "mean_gopast_ratio": float(gopast_ratio.mean()),
         "p90_gopast_ratio": float(np.percentile(gopast_ratio, 90)),
+        "gopast_excess_share": float(gopast_excess.sum() / (gaze.sum() + 1e-6)),
         "mean_gaze_z": float(gaze_z[fix_mask].mean()),
         "std_gaze_z": float(gaze_z[fix_mask].std()),
         "p90_gaze_z": float(np.percentile(gaze_z[fix_mask], 90)),
@@ -171,14 +207,33 @@ async def analyze_telemetry(req: TelemetryRequest):
         "mean_total_z": float(total_z[fix_mask].mean()),
         "p90_total_z": float(np.percentile(total_z[fix_mask], 90)),
         "lexical_spike_rate": float((gaze_z[fix_mask] > 1.5).mean()),
+        "mean_gaze_logz": float(gaze_logz[fix_mask].mean()),
+        "mean_gopast_logz": float(gopast_logz[fix_mask].mean()),
+        "mean_total_logz": float(t_logz_fix.mean()),
+        "std_total_logz": float(t_logz_fix.std()),
+        "iqr_total_logz": float(np.percentile(t_logz_fix, 75) - np.percentile(t_logz_fix, 25)),
+        "skew_total_logz": safe_skew(t_logz_fix),
+        "mean_gaze_per_char_logz": float(gaze_char_logz[fix_mask].mean()),
+        "mean_total_per_char_logz": float(total_char_logz[fix_mask].mean()),
+        "extreme_spike_rate": float((t_logz_fix > 2.0).mean()),
     }
 
-    # Predict struggle probability using trained LightGBM
-    if STRUGGLE_MODEL is not None:
-        X = np.array([[feat_dict[f] for f in MODEL_FEATURES]])
-        struggle_prob = float(STRUGGLE_MODEL.predict_proba(X)[0, 1])
+    # Predict Cognitive Load using upgraded LR + LightGBM blend (with legacy fallback)
+    if MODEL_BUNDLE is not None:
+        f_names = MODEL_BUNDLE["features"]
+        X_raw = np.array([[feat_dict.get(f, 0.0) for f in f_names]], dtype=float)
+        if MODEL_BUNDLE.get("model_type") == "cognitive_load_blend":
+            X_scaled = np.clip(MODEL_BUNDLE["scaler"].transform(X_raw), -3.5, 3.5)
+            p_lr = float(MODEL_BUNDLE["lr_model"].predict_proba(X_scaled)[0, 1])
+            p_lgb = float(MODEL_BUNDLE["lgb_model"].predict_proba(X_scaled)[0, 1])
+            struggle_prob = 0.5 * p_lr + 0.5 * p_lgb
+        else:
+            struggle_prob = float(MODEL_BUNDLE["model"].predict_proba(X_raw)[0, 1])
     else:
-        struggle_prob = float(np.clip(0.4 * feat_dict["reread_word_rate"] + 0.4 * feat_dict["reg_rate"] + 0.2 * feat_dict["lexical_spike_rate"], 0, 1))
+        struggle_prob = float(np.clip(
+            0.4 * feat_dict["reread_word_rate"] + 0.4 * feat_dict["reg_rate"] + 0.2 * feat_dict["lexical_spike_rate"],
+            0.0, 1.0
+        ))
 
     # Classify dominant cognitive breakdown
     lex_intensity = feat_dict["lexical_spike_rate"] / 0.15
@@ -254,7 +309,6 @@ Strict Readability Rules:
         resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
         support_text = resp.text.strip()
 
-        # Live Readability Guardrail Metrics
         fk_before = round(textstat.flesch_kincaid_grade(req.paragraph_text), 2)
         fk_after = round(textstat.flesch_kincaid_grade(support_text), 2)
         ease_before = round(textstat.flesch_reading_ease(req.paragraph_text), 1)

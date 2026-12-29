@@ -1,0 +1,41 @@
+{
+  "all_behavioral_features": [
+    "skip_rate",
+    "reg_rate",
+    "reread_word_rate",
+    "mean_reread_ratio",
+    "second_pass_share",
+    "mean_gopast_ratio",
+    "p90_gopast_ratio",
+    "gopast_excess_share",
+    "mean_gaze_z",
+    "std_gaze_z",
+    "p90_gaze_z",
+    "mean_gopast_z",
+    "p90_gopast_z",
+    "mean_total_z",
+    "p90_total_z",
+    "lexical_spike_rate",
+    "mean_first_logz",
+    "mean_gaze_logz",
+    "mean_gopast_logz",
+    "mean_total_logz",
+    "std_total_logz",
+    "iqr_total_logz",
+    "skew_total_logz",
+    "mean_gaze_per_char_logz",
+    "mean_total_per_char_logz",
+    "extreme_spike_rate"
+  ],
+  "cross_modal_consistent_features": [
+    "p90_gaze_z",
+    "skew_total_logz",
+    "p90_total_z",
+    "mean_total_logz",
+    "p90_gopast_z",
+    "p90_gopast_ratio",
+    "mean_gopast_logz",
+    "gopast_excess_share",
+    "mean_gaze_per_char_logz"
+  ]
+}
