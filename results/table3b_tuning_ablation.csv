@@ -1,0 +1,11 @@
+Task,Stage,Model,Threshold,Accuracy,Precision,Recall,F1_Pos,Macro_F1,Bal_Accuracy,ROC_AUC
+Task A: Passage Difficulty (25f),Before_Tuning,LR_Base,0.499,0.6407,0.6537,0.6514,0.6525,0.6403,0.6403,0.6817
+Task A: Passage Difficulty (25f),After_Tuning,LR_Tuned,0.503,0.6418,0.6567,0.646,0.6513,0.6415,0.6416,0.6835
+Task A: Passage Difficulty (25f),Before_Tuning,LGBM_Base,0.493,0.6431,0.6522,0.6662,0.6591,0.6423,0.6423,0.6848
+Task A: Passage Difficulty (25f),After_Tuning,LGBM_Tuned,0.5,0.6445,0.6585,0.6514,0.6549,0.6442,0.6443,0.6879
+Task A: Passage Difficulty (25f),Before_Tuning,Blend_LR+LGBM_Base(0.50),0.492,0.6462,0.6539,0.6731,0.6634,0.6453,0.6453,0.6878
+Task A: Passage Difficulty (25f),After_Tuning,Blend_LR+LGBM_Tuned(0.37),0.49,0.6486,0.6558,0.6764,0.6659,0.6476,0.6475,0.6904
+Task B1: OneStop Struggle (25f),Before_Tuning,Blend_LR+LGBM_Base,0.482,0.5044,0.1841,0.5923,0.2809,0.4514,0.5398,0.5481
+Task B1: OneStop Struggle (25f),After_Tuning,Blend_LR+LGBM_Tuned,0.498,0.5709,0.1908,0.5018,0.2765,0.4858,0.5431,0.5552
+Task B2: Zero-Shot MoTR,Before_Tuning,Blend_LR+LGBM_Base,0.516,0.4819,0.0747,0.5539,0.1316,0.3812,0.5151,0.5123
+Task B2: Zero-Shot MoTR,After_Tuning,Blend_LR+LGBM_Tuned,0.534,0.5618,0.0726,0.4403,0.1247,0.4162,0.5057,0.5129

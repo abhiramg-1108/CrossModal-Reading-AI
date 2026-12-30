@@ -48,7 +48,7 @@ MOTR_PRIORS = {
 # 1. Load Gemini Client
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-# 2. Load Trained Cognitive Load Blend (saved by 03_train_transfer.py)
+# 2. Load Trained Cognitive Load Blend (saved by 03_train_transfer.py / 03b_tune_best_model.py)
 MODEL_PATH = os.path.join("models", "struggle_lgbm.pkl")
 MODEL_BUNDLE = None
 
@@ -58,7 +58,8 @@ if os.path.exists(MODEL_PATH):
     if "motr_priors" in MODEL_BUNDLE:
         MOTR_PRIORS.update(MODEL_BUNDLE["motr_priors"])
     m_type = MODEL_BUNDLE.get("model_type", "legacy_lgbm")
-    print(f"Loaded {m_type} ({len(MODEL_BUNDLE.get('features', []))} features) from {MODEL_PATH}")
+    w_lr_loaded = MODEL_BUNDLE.get("blend_weight_lr", 0.5)
+    print(f"Loaded {m_type} ({len(MODEL_BUNDLE.get('features', []))} features, w_LR={w_lr_loaded}) from {MODEL_PATH}")
 else:
     print(f"WARNING: {MODEL_PATH} not found — using live fallback.")
 
@@ -228,7 +229,8 @@ async def analyze_telemetry(req: TelemetryRequest):
             X_scaled = np.clip(MODEL_BUNDLE["scaler"].transform(X_raw), -3.5, 3.5)
             p_lr = float(MODEL_BUNDLE["lr_model"].predict_proba(X_scaled)[0, 1])
             p_lgb = float(MODEL_BUNDLE["lgb_model"].predict_proba(X_scaled)[0, 1])
-            struggle_prob = 0.5 * p_lr + 0.5 * p_lgb
+            w_lr = float(MODEL_BUNDLE.get("blend_weight_lr", 0.5))
+            struggle_prob = w_lr * p_lr + (1.0 - w_lr) * p_lgb
         else:
             struggle_prob = float(MODEL_BUNDLE["model"].predict_proba(X_raw)[0, 1])
     else:

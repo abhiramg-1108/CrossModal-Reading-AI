@@ -1,0 +1,55 @@
+{
+  "task_a_baseline_auc": 0.6878,
+  "task_a_tuned_auc": 0.6904,
+  "blend_weight_lr": 0.37,
+  "best_lr_cfg": {
+    "C": 0.01,
+    "interactions": true
+  },
+  "best_lgb_cfg": {
+    "n_estimators": 500,
+    "learning_rate": 0.02,
+    "max_depth": 5,
+    "num_leaves": 24,
+    "min_child_samples": 120,
+    "subsample": 0.75,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 3.0,
+    "reg_lambda": 10.0,
+    "min_split_gain": 0.02
+  },
+  "motr_priors": {
+    "gaze_lin": [
+      412.3346,
+      246.0151
+    ],
+    "gopast_lin": [
+      533.2615,
+      827.9323
+    ],
+    "total_lin": [
+      479.3122,
+      345.1224
+    ],
+    "gaze_log": [
+      5.9045,
+      0.4656
+    ],
+    "gopast_log": [
+      6.0081,
+      0.6042
+    ],
+    "total_log": [
+      6.0086,
+      0.5429
+    ],
+    "gaze_char_log": [
+      4.3037,
+      0.5742
+    ],
+    "total_char_log": [
+      4.4261,
+      0.6147
+    ]
+  }
+}
