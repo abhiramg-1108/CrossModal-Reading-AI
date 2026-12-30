@@ -55,6 +55,8 @@ MODEL_BUNDLE = None
 if os.path.exists(MODEL_PATH):
     with open(MODEL_PATH, "rb") as f:
         MODEL_BUNDLE = pickle.load(f)
+    if "motr_priors" in MODEL_BUNDLE:
+        MOTR_PRIORS.update(MODEL_BUNDLE["motr_priors"])
     m_type = MODEL_BUNDLE.get("model_type", "legacy_lgbm")
     print(f"Loaded {m_type} ({len(MODEL_BUNDLE.get('features', []))} features) from {MODEL_PATH}")
 else:

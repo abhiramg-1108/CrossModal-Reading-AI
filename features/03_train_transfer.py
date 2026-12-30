@@ -1,4 +1,6 @@
 import os
+import re
+import glob
 import json
 import pickle
 import warnings
@@ -236,6 +238,29 @@ def main():
     t_heur = float(np.quantile(heur_p, 1.0 - y_os.mean()))
     rows.append({"Setting": "B3_Heuristic_Baseline_MoTR", "Model": "Rule_Heuristic", **compute_metrics(y_mt, heur_p, t_heur)})
 
+    # Exact deployed live model benchmark (25 pure-behavior features, clipped [-3.5, 3.5], 50/50 LR + LightGBM)
+    LIVE_FEATURES = [f for f in avail_all if f != "mean_first_logz"]
+    X_os_live = os_df[LIVE_FEATURES].values
+    oof_deployed = np.zeros(len(y_diff))
+    for tr, va in gkf.split(X_os_live, y_diff, groups_os):
+        sc_d = QuantileTransformer(output_distribution="normal", n_quantiles=500, random_state=42)
+        X_tr_d = np.clip(sc_d.fit_transform(X_os_live[tr]), -3.5, 3.5)
+        X_va_d = np.clip(sc_d.transform(X_os_live[va]), -3.5, 3.5)
+        lr_d = LogisticRegression(C=0.2, class_weight="balanced", max_iter=1500, random_state=42).fit(X_tr_d, y_diff[tr])
+        lgb_d = lgb.LGBMClassifier(
+            n_estimators=250, learning_rate=0.03, max_depth=4, num_leaves=15,
+            min_child_samples=40, subsample=0.8, colsample_bytree=0.8,
+            reg_alpha=1.0, reg_lambda=2.0, class_weight="balanced",
+            random_state=42, verbose=-1
+        ).fit(X_tr_d, y_diff[tr])
+        oof_deployed[va] = 0.5 * lr_d.predict_proba(X_va_d)[:, 1] + 0.5 * lgb_d.predict_proba(X_va_d)[:, 1]
+
+    rows.append({
+        "Setting": "A_OneStop_Difficulty_PureBehavior",
+        "Model": "Deployed_Blend_LR+LGBM_25f",
+        **compute_metrics(y_diff, oof_deployed, find_youden_threshold(y_diff, oof_deployed)),
+    })
+
     res_df = pd.DataFrame(rows)
     res_df.to_csv("results/table3_model_benchmark.csv", index=False)
     print("\n" + "=" * 120)
@@ -280,9 +305,40 @@ def main():
     plt.savefig("results/feature_importance.png", dpi=300, bbox_inches="tight")
 
     # ------------------------------------------------------------------
+    # Compute Empirical Provo MoTR Word-Level Reference Priors (Fixated Words)
+    # ------------------------------------------------------------------
+    provo_files = glob.glob("data/motr/experiments/provo/**/reader_*_reading_measures.csv", recursive=True)
+    if not provo_files:
+        provo_files = glob.glob("data/motr/experiments/**/reader_*_reading_measures.csv", recursive=True)
+    motr_words = pd.concat(
+        [pd.read_csv(f, usecols=["word", "gaze_duration", "go_past_time", "total_duration"]) for f in provo_files],
+        ignore_index=True,
+    )
+    for c in ["gaze_duration", "go_past_time", "total_duration"]:
+        motr_words[c] = pd.to_numeric(motr_words[c], errors="coerce").fillna(0.0).clip(lower=0.0)
+    motr_words["w_len"] = motr_words["word"].astype(str).apply(lambda w: max(1, len(re.sub(r"[^A-Za-z]", "", w))))
+
+    def fit_prior(series, use_log=False):
+        vals = series[series > 0].to_numpy(dtype=float)
+        if use_log:
+            vals = np.log1p(vals)
+        return (round(float(vals.mean()), 4), round(float(vals.std(ddof=0)), 4))
+
+    motr_priors = {
+        "gaze_lin": fit_prior(motr_words["gaze_duration"], False),
+        "gopast_lin": fit_prior(motr_words["go_past_time"], False),
+        "total_lin": fit_prior(motr_words["total_duration"], False),
+        "gaze_log": fit_prior(motr_words["gaze_duration"], True),
+        "gopast_log": fit_prior(motr_words["go_past_time"], True),
+        "total_log": fit_prior(motr_words["total_duration"], True),
+        "gaze_char_log": fit_prior(motr_words["gaze_duration"] / motr_words["w_len"], True),
+        "total_char_log": fit_prior(motr_words["total_duration"] / motr_words["w_len"], True),
+    }
+    print("\nEmpirical MoTR Reference Priors:", json.dumps(motr_priors))
+
+    # ------------------------------------------------------------------
     # Save Live Pure-Behavior Cognitive Load Ensemble (LR + LightGBM)
     # ------------------------------------------------------------------
-    LIVE_FEATURES = [f for f in avail_all if f != "mean_first_logz"]
     qt_live = QuantileTransformer(output_distribution="normal", n_quantiles=500, random_state=42)
     X_live = np.clip(qt_live.fit_transform(os_df[LIVE_FEATURES].values), -3.5, 3.5)
 
@@ -304,9 +360,10 @@ def main():
             "lr_model": lr_live,
             "lgb_model": lgb_live,
             "features": LIVE_FEATURES,
+            "motr_priors": motr_priors,
         }, f)
 
-    print(f"\nSaved live Task-A Cognitive Load blend ({len(LIVE_FEATURES)} pure-behavior features) to models/struggle_lgbm.pkl")
+    print(f"\nSaved live Task-A Cognitive Load blend ({len(LIVE_FEATURES)} pure-behavior features + empirical MoTR priors) to models/struggle_lgbm.pkl")
     print("Saved clean results/table3_model_benchmark.csv, roc_transfer.png, and feature_importance.png")
 
 

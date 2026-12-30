@@ -19,3 +19,4 @@ B1_OneStop_InDomain_Struggle,LightGBM+SMOTE,0.533,0.6464,0.1828,0.3355,0.2367,0.
 B1_OneStop_InDomain_Struggle,"Ensemble(LogisticRegression,RandomForest,LightGBM)",0.483,0.5317,0.184,0.5431,0.2749,0.4645,0.5363,0.5459
 B2_ZeroShot_OneStop_to_MoTR,"Ensemble(LogisticRegression,RandomForest,LightGBM)",0.519,0.5174,0.0732,0.4983,0.1277,0.397,0.5085,0.51
 B3_Heuristic_Baseline_MoTR,Rule_Heuristic,0.349,0.7855,0.0608,0.1402,0.0848,0.4817,0.4875,0.4846
+A_OneStop_Difficulty_PureBehavior,Deployed_Blend_LR+LGBM_25f,0.504,0.6452,0.6609,0.6465,0.6536,0.6449,0.6451,0.6873
